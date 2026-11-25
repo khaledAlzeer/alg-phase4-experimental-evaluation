@@ -1,0 +1,72 @@
+{
+  "source_original_csv_sha256": "25848b86502b11a434eef4c661ff560a3c30e398ecb05f5674b369b753856b63",
+  "source_github_alg_blob_sha": "c8faa873d831f51a8a6345135dd087f1054f9ec5",
+  "source_url": "https://andreas-ernst.github.io/Mathprog-ORlib/info/readmePTSP.html",
+  "original_ptsp_file": "Data_10_51_111_66.dat",
+  "derived_overlap_profiles": "best=back-to-back no overlap; average=seeded moderate overlap; worst=all start at zero; these are not theoretical complexity cases",
+  "generated_files": {
+    "Khaled_Phase3_25_best.csv": {
+      "instance": "25-best",
+      "sha256": "fb53519671d296657840c0516ad0964dca3bb6bc97b6d132480dec18c0b63a67",
+      "rows": 25,
+      "exact_optimum": 25,
+      "derived": true
+    },
+    "Khaled_Phase3_25_average.csv": {
+      "instance": "25-average",
+      "sha256": "bb17c1f26252bd44faf4d4244b26f53c6570daf9ea1314d990ce47f0b2582db7",
+      "rows": 25,
+      "exact_optimum": 11,
+      "derived": true
+    },
+    "Khaled_Phase3_25_worst.csv": {
+      "instance": "25-worst",
+      "sha256": "a59c0dc9ca491b04b3396bb25b39d4e311d57dd14a652abab7748ac7f5aa659b",
+      "rows": 25,
+      "exact_optimum": 1,
+      "derived": true
+    },
+    "Khaled_Phase3_60_best.csv": {
+      "instance": "60-best",
+      "sha256": "446a11d1e613ebb218553cca5b5c08b1df6761ebf3f3ba18661fe8b00c5e0994",
+      "rows": 60,
+      "exact_optimum": 60,
+      "derived": true
+    },
+    "Khaled_Phase3_60_average.csv": {
+      "instance": "60-average",
+      "sha256": "14b78c3c485f887a0eb2b96500dbb5823a900486983dc4559e5dbf6ba07e4e0c",
+      "rows": 60,
+      "exact_optimum": 28,
+      "derived": true
+    },
+    "Khaled_Phase3_60_worst.csv": {
+      "instance": "60-worst",
+      "sha256": "e4d507a3cfe0b5d290027a9476bdee30ab1b2d463272fe29fd350419b2e19f27",
+      "rows": 60,
+      "exact_optimum": 1,
+      "derived": true
+    },
+    "Khaled_Phase3_111_best.csv": {
+      "instance": "111-best",
+      "sha256": "fa913f3f00e0d9e28b228df29a830640f309e43798a6851bf115c5640c3b6862",
+      "rows": 111,
+      "exact_optimum": 111,
+      "derived": true
+    },
+    "Khaled_Phase3_111_average.csv": {
+      "instance": "111-average",
+      "sha256": "01871c96d28c1657bbb4a75f0859ad5e0d1181a2192814a02be9cc950cc2f9e2",
+      "rows": 111,
+      "exact_optimum": 52,
+      "derived": true
+    },
+    "Khaled_Phase3_111_worst.csv": {
+      "instance": "111-worst",
+      "sha256": "a57b4e2020424c4a02a3401abceecf546b07a37ba37a58d6737be5a253718a7f",
+      "rows": 111,
+      "exact_optimum": 1,
+      "derived": true
+    }
+  }
+}

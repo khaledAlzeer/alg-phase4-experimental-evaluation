@@ -1,0 +1,25 @@
+{
+  "overall_passed": true,
+  "checks": {
+    "final_records_exactly_900": true,
+    "tuning_records_exactly_540": true,
+    "paired_records_exactly_300": true,
+    "ten_final_cases": true,
+    "three_baselines": true,
+    "every_method_case_30_observations": true,
+    "ga_seeds_1001_through_1030": true,
+    "every_tuning_configuration_30_observations": true,
+    "all_final_feasible": true,
+    "all_tuning_feasible": true,
+    "no_fitness_above_exact_optimum": true,
+    "no_negative_fitness": true,
+    "original_dataset_fingerprint": true,
+    "original_github_alg_blob_fingerprint": true,
+    "summary_means_recomputed_from_raw": true,
+    "summary_sample_sds_recomputed_from_raw": true,
+    "summary_times_recomputed_from_raw": true,
+    "summary_gaps_recomputed_from_raw": true
+  },
+  "provenance": "Recalculated from included CSVs; does not claim a fresh CPU benchmark execution.",
+  "source": "Windows-run CSVs and SHA-256/git blob fingerprints within this standalone Phase 4 project."
+}

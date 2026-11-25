@@ -1,0 +1,9 @@
+Generated 8 plots from REAL saved CSV data:
+fig01_convergence.png 89142 bytes
+fig02_objective_comparison.png 77463 bytes
+fig03_execution_time.png 152451 bytes
+fig04_fitness_boxplot.png 71005 bytes
+fig05_best_schedule.png 57173 bytes
+fig06_parameter_heatmap.png 65674 bytes
+fig07_mutation_sensitivity.png 98226 bytes
+fig08_gap_by_size.png 86922 bytes

@@ -1,0 +1,31 @@
+instance,size,algorithm,n_runs,direction,exact_optimum,best,mean,sd,worst,ci95_mean_low,ci95_mean_high,mean_gap_percent,time_mean_seconds,time_sd_seconds,feasible_percent,mean_evaluations,mean_generations
+25-best,25,GA,30,maximize selected task count,25,25,25,0,25,25,25,0,0.00236055,0.000643391706,100,440,13.6666667
+25-best,25,Random-Repaired Search,30,maximize selected task count,25,21,19.5333333,0.819307249,18,19.227399,19.8392677,21.8666667,0.00124376,0.00037390326,100,440,
+25-best,25,Exact Greedy,30,maximize selected task count,25,25,25,0,25,25,25,0,1.63666943e-06,2.6972538e-07,100,25,
+25-average,25,GA,30,maximize selected task count,11,11,10.8,0.406838102,10,10.6480842,10.9519158,1.81818182,0.00704993667,0.00685132617,100,1328,43.2666667
+25-average,25,Random-Repaired Search,30,maximize selected task count,11,11,10.5333333,0.571346464,9,10.3199891,10.7466776,4.24242424,0.00365095667,0.00349941463,100,1328,
+25-average,25,Exact Greedy,30,maximize selected task count,11,11,11,0,11,11,11,0,1.56666501e-06,2.84466944e-07,100,25,
+25-worst,25,GA,30,maximize selected task count,1,1,1,0,1,1,1,0,0.000112959995,1.32104433e-05,100,30,0
+25-worst,25,Random-Repaired Search,30,maximize selected task count,1,1,1,0,1,1,1,0,8.91833372e-05,1.78288406e-06,100,30,
+25-worst,25,Exact Greedy,30,maximize selected task count,1,1,1,0,1,1,1,0,8.93340136e-07,7.84921229e-08,100,25,
+60-best,60,GA,30,maximize selected task count,60,60,58.3,0.876906789,57,57.9725576,58.6274424,2.83333333,0.02748559,0.0027218881,100,2947,97.2333333
+60-best,60,Random-Repaired Search,30,maximize selected task count,60,46,43.5333333,1.25212463,41,43.0657823,44.0008844,27.4444444,0.01834264,0.00289461917,100,2947,
+60-best,60,Exact Greedy,30,maximize selected task count,60,60,60,0,60,60,60,0,3.38001216e-06,2.04105018e-07,100,60,
+60-average,60,GA,30,maximize selected task count,28,28,27.0333333,0.718395402,26,26.7650801,27.3015866,3.45238095,0.0222360833,0.0062354124,100,2657,87.5666667
+60-average,60,Random-Repaired Search,30,maximize selected task count,28,26,24.7,0.595963433,24,24.4774636,24.9225364,11.7857143,0.0156056567,0.00440442324,100,2657,
+60-average,60,Exact Greedy,30,maximize selected task count,28,28,28,0,28,28,28,0,2.72666997e-06,2.88788005e-07,100,60,
+60-worst,60,GA,30,maximize selected task count,1,1,1,0,1,1,1,0,0.000219866672,9.40517811e-06,100,30,0
+60-worst,60,Random-Repaired Search,30,maximize selected task count,1,1,1,0,1,1,1,0,0.000178773331,3.20579871e-06,100,30,
+60-worst,60,Exact Greedy,30,maximize selected task count,1,1,1,0,1,1,1,0,1.69666018e-06,2.20481771e-07,100,60,
+111-best,111,GA,30,maximize selected task count,111,105,98.9333333,2.01602773,95,98.1805362,99.6861305,10.8708709,0.0413292967,0.0021125405,100,3030,100
+111-best,111,Random-Repaired Search,30,maximize selected task count,111,77,73.9,1.60494924,71,73.3007021,74.4992979,33.4234234,0.0335125567,0.00180050302,100,3030,
+111-best,111,Exact Greedy,30,maximize selected task count,111,111,111,0,111,111,111,0,5.44667128e-06,2.4173708e-07,100,111,
+111-average,111,GA,30,maximize selected task count,52,52,49.0666667,1.41258709,46,48.539198,49.5941354,5.64102564,0.0384940567,0.00236247648,100,2988,98.6
+111-average,111,Random-Repaired Search,30,maximize selected task count,52,46,43.9,0.922889017,43,43.5553876,44.2446124,15.5769231,0.0327525633,0.00205724256,100,2988,
+111-average,111,Exact Greedy,30,maximize selected task count,52,52,52,0,52,52,52,0,4.43666747e-06,1.92058628e-07,100,111,
+111-worst,111,GA,30,maximize selected task count,1,1,1,0,1,1,1,0,0.000393586662,1.0761998e-05,100,30,0
+111-worst,111,Random-Repaired Search,30,maximize selected task count,1,1,1,0,1,1,1,0,0.00032895,1.44981851e-05,100,30,
+111-worst,111,Exact Greedy,30,maximize selected task count,1,1,1,0,1,1,1,0,2.76000937e-06,1.00352203e-07,100,111,
+111-original-PTSP,111,GA,30,maximize selected task count,3,3,3,0,3,3,3,0,0.00042152334,4.38033226e-05,100,30,0
+111-original-PTSP,111,Random-Repaired Search,30,maximize selected task count,3,3,3,0,3,3,3,0,0.00034948667,3.00536808e-05,100,30,
+111-original-PTSP,111,Exact Greedy,30,maximize selected task count,3,3,3,0,3,3,3,0,3.38333969e-06,9.64572519e-07,100,111,

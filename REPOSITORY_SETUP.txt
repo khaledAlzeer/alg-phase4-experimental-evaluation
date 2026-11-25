@@ -1,0 +1,7 @@
+Repository name: alg-phase4-experimental-evaluation
+Description: Reproducible Phase 4 task-scheduling evaluation: Genetic Algorithm vs exact Greedy and random baselines, 30-seed experiments, statistical analysis, figures, and Streamlit dashboard.
+Suggested visibility: Public (after reviewing student identifiers and Windows logs before publication).
+README/.gitignore: Do NOT auto-generate them in the GitHub Create Repository form; they already exist locally.
+Recommended branch: main
+Streamlit main app file: phase4_dashboard.py
+Live demo README link: Add REAL URL after successful deployment; not before.

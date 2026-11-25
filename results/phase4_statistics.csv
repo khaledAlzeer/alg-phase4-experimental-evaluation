@@ -1,0 +1,11 @@
+instance,test,null_hypothesis,n_paired,n_nonzero,wins_GA,ties,wins_random,mean_GA_minus_random,paired_diff_ci95_low,paired_diff_ci95_high,wilcoxon_stat,p_one_sided,rank_biserial,status,p_bonferroni_10_instances
+25-best,Paired Wilcoxon signed-rank (GA > Random-Repaired Search),median paired performance difference = 0,30,30,30,0,0,5.46666667,5.16073231,5.77260102,465,5.90500102e-07,1,tested,5.90500102e-06
+25-average,Paired Wilcoxon signed-rank (GA > Random-Repaired Search),median paired performance difference = 0,30,17,12,13,5,0.266666667,-0.0264255056,0.559758839,110.5,0.0368191351,0.444444444,tested,0.368191351
+25-worst,Paired Wilcoxon signed-rank (GA > Random-Repaired Search),median paired performance difference = 0,30,0,0,30,0,0,0,0,,,,not testable: all differences zero,
+60-best,Paired Wilcoxon signed-rank (GA > Random-Repaired Search),median paired performance difference = 0,30,30,30,0,0,14.7666667,14.1975452,15.3357882,465,7.51466234e-07,1,tested,7.51466234e-06
+60-average,Paired Wilcoxon signed-rank (GA > Random-Repaired Search),median paired performance difference = 0,30,29,29,1,0,2.33333333,1.91346012,2.75320655,435,1.05805621e-06,1,tested,1.05805621e-05
+60-worst,Paired Wilcoxon signed-rank (GA > Random-Repaired Search),median paired performance difference = 0,30,0,0,30,0,0,0,0,,,,not testable: all differences zero,
+111-best,Paired Wilcoxon signed-rank (GA > Random-Repaired Search),median paired performance difference = 0,30,30,30,0,0,25.0333333,24.1005479,25.9661187,465,7.89521094e-07,1,tested,7.89521094e-06
+111-average,Paired Wilcoxon signed-rank (GA > Random-Repaired Search),median paired performance difference = 0,30,30,30,0,0,5.16666667,4.61122662,5.72210672,465,7.42795263e-07,1,tested,7.42795263e-06
+111-worst,Paired Wilcoxon signed-rank (GA > Random-Repaired Search),median paired performance difference = 0,30,0,0,30,0,0,0,0,,,,not testable: all differences zero,
+111-original-PTSP,Paired Wilcoxon signed-rank (GA > Random-Repaired Search),median paired performance difference = 0,30,0,0,30,0,0,0,0,,,,not testable: all differences zero,

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "final_raw_rows": 900,
+  "tuning_raw_rows": 540,
+  "ga_runs": 300,
+  "random_baseline_runs": 300,
+  "exact_baseline_timing_repeats": 300,
+  "all_schedules_feasible": true,
+  "final_seed_reproducibility_check": true,
+  "core_unchanged_from_github": true,
+  "original_dataset_verified_SHA256": true,
+  "all_nine_original_phase3_derived_sha256_verified": true
+}
