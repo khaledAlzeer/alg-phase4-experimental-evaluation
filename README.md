@@ -1,7 +1,7 @@
 # Algorithms Project — Phase 4: Experimental Evaluation
 
 **Task Scheduling using a Genetic Algorithm with Greedy Feasibility Repair**  
-**Phase 4 live dashboard:** Not deployed yet — the verified Streamlit Community Cloud URL will be inserted here after deployment.  
+**Phase 4 live dashboard:** [Launch Live Demo](https://alg-phase4-evaluation.streamlit.app/)  
 **Phase 3 app (different project):** https://alg-task-scheduling-ga.streamlit.app/  
 **Original Phase 3 source:** https://github.com/khaledAlzeer/task-scheduling-ga-greedy (branch `main`, reference commit `265f7a3`)
 
