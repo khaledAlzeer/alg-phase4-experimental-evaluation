@@ -67,6 +67,134 @@
       "rows": 111,
       "exact_optimum": 1,
       "derived": true
+    },
+    "Khaled_Phase3_200_best.csv": {
+      "instance": "200-best",
+      "sha256": "47fbef280680fd267933fa4f24a6dcf7cdbc58b3d258c374df72b96ec0afb73c",
+      "rows": 200,
+      "exact_optimum": 200,
+      "derived": true,
+      "provenance": "Phase 3 synthetic scaling dataset"
+    },
+    "Khaled_Phase3_200_average.csv": {
+      "instance": "200-average",
+      "sha256": "eb1ca0f3c9f70cc9441eaf7a6fe9886da51ca21b448775779088aae4bb23c186",
+      "rows": 200,
+      "exact_optimum": 94,
+      "derived": true,
+      "provenance": "Phase 3 synthetic scaling dataset"
+    },
+    "Khaled_Phase3_200_worst.csv": {
+      "instance": "200-worst",
+      "sha256": "b499b5e4f68e1af13256abecb1f7ea9efcef168703ad89ea88ede6a7f0254436",
+      "rows": 200,
+      "exact_optimum": 1,
+      "derived": true,
+      "provenance": "Phase 3 synthetic scaling dataset"
+    },
+    "Khaled_Phase3_extended_200.csv": {
+      "instance": "200-extended",
+      "sha256": "258bb95d48a6b334a137a10248d9ea7c67673d36188ae3aefb694b0999c8b6fe",
+      "rows": 200,
+      "exact_optimum": 6,
+      "derived": true,
+      "provenance": "Phase 3 synthetic scaling dataset"
+    },
+    "Khaled_Phase3_400_best.csv": {
+      "instance": "400-best",
+      "sha256": "c96c7f3ce9938b2c57c309b8c587b9e2b9dd91cc54a2051025af4d0e1e37ff00",
+      "rows": 400,
+      "exact_optimum": 400,
+      "derived": true,
+      "provenance": "Phase 3 synthetic scaling dataset"
+    },
+    "Khaled_Phase3_400_average.csv": {
+      "instance": "400-average",
+      "sha256": "c107264b6e6b00a03eff3bee077a574381a23685824def251736304eaa76bb3f",
+      "rows": 400,
+      "exact_optimum": 186,
+      "derived": true,
+      "provenance": "Phase 3 synthetic scaling dataset"
+    },
+    "Khaled_Phase3_400_worst.csv": {
+      "instance": "400-worst",
+      "sha256": "5ae2f652e6785e0f9878a8b3981f7d3fece7e2202bda1544980553cfe30be77f",
+      "rows": 400,
+      "exact_optimum": 1,
+      "derived": true,
+      "provenance": "Phase 3 synthetic scaling dataset"
+    },
+    "Khaled_Phase3_extended_400.csv": {
+      "instance": "400-extended",
+      "sha256": "f00d6a17a9222271fc95a863fb74e39ede628a47ff095deb2551db58ad5f181f",
+      "rows": 400,
+      "exact_optimum": 12,
+      "derived": true,
+      "provenance": "Phase 3 synthetic scaling dataset"
+    },
+    "Khaled_Phase3_800_best.csv": {
+      "instance": "800-best",
+      "sha256": "55690405f0fd92d721465213b86e90910cd64c9b38d3b3dc99916e1166f9ce8c",
+      "rows": 800,
+      "exact_optimum": 800,
+      "derived": true,
+      "provenance": "Phase 3 synthetic scaling dataset"
+    },
+    "Khaled_Phase3_800_average.csv": {
+      "instance": "800-average",
+      "sha256": "2fc426a57a07c54d619e3da56e8839361e599a196066f3260d1bd6673291743a",
+      "rows": 800,
+      "exact_optimum": 370,
+      "derived": true,
+      "provenance": "Phase 3 synthetic scaling dataset"
+    },
+    "Khaled_Phase3_800_worst.csv": {
+      "instance": "800-worst",
+      "sha256": "fc520691a85cf4bf35894083d78f9de965f50fdb63bb080854e2f2867877baff",
+      "rows": 800,
+      "exact_optimum": 1,
+      "derived": true,
+      "provenance": "Phase 3 synthetic scaling dataset"
+    },
+    "Khaled_Phase3_extended_800.csv": {
+      "instance": "800-extended",
+      "sha256": "7947d0abc86025758649cfd843b89f60b486ff13c8091a9fabcd5ca164fbff93",
+      "rows": 800,
+      "exact_optimum": 24,
+      "derived": true,
+      "provenance": "Phase 3 synthetic scaling dataset"
+    },
+    "Khaled_Phase3_1000_best.csv": {
+      "instance": "1000-best",
+      "sha256": "72f2f58c85d6a41a28ed9f14b6e62d98445cfc9a3ba711d6a0a4a7005bf4456d",
+      "rows": 1000,
+      "exact_optimum": 1000,
+      "derived": true,
+      "provenance": "Phase 3 synthetic scaling dataset"
+    },
+    "Khaled_Phase3_1000_average.csv": {
+      "instance": "1000-average",
+      "sha256": "51dca840371beb868c9a6eaeed98f5c85e62e0efcfe5533bc140a81828883267",
+      "rows": 1000,
+      "exact_optimum": 467,
+      "derived": true,
+      "provenance": "Phase 3 synthetic scaling dataset"
+    },
+    "Khaled_Phase3_1000_worst.csv": {
+      "instance": "1000-worst",
+      "sha256": "9055055f6dd238e13e95d2fcf1ca53d79b3f0c35cb4e019e0dc449c29a1e050d",
+      "rows": 1000,
+      "exact_optimum": 1,
+      "derived": true,
+      "provenance": "Phase 3 synthetic scaling dataset"
+    },
+    "Khaled_Phase3_extended_1000.csv": {
+      "instance": "1000-extended",
+      "sha256": "6b1e625f5ac5b30a56e9c4dc96f283643963fcf11cb0966b8ed6daed7b67b220",
+      "rows": 1000,
+      "exact_optimum": 28,
+      "derived": true,
+      "provenance": "Phase 3 synthetic scaling dataset"
     }
   }
 }

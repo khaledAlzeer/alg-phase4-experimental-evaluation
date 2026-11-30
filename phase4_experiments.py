@@ -104,8 +104,46 @@ def prepare_datasets():
             cases[name]=jobs
             manifest['generated_files'][fname]={'instance':name,'sha256':sha256(DATA/fname),'rows':len(jobs),'exact_optimum':len(exact_greedy(jobs)),'derived':True}
     cases['111-original-PTSP']=original
+    # Verified synthetic scaling datasets imported from Phase 3.
+    scaling = json.loads(
+        (DATA/'PHASE3_SCALING_MANIFEST.json').read_text(encoding='utf-8')
+    )
+    scaling_optima = {}
+
+    for n in (200, 400, 800, 1000):
+        for profile in ('best', 'average', 'worst', 'extended'):
+            fname = (
+                f'Khaled_Phase3_extended_{n}.csv'
+                if profile == 'extended'
+                else f'Khaled_Phase3_{n}_{profile}.csv'
+            )
+            info = scaling['files'][fname]
+            path = DATA/fname
+
+            if sha256(path) != info['sha256']:
+                raise RuntimeError(f'Dataset SHA mismatch: {fname}')
+
+            jobs = load(path)
+            optimum = len(exact_greedy(jobs))
+
+            if len(jobs) != info['rows'] or optimum != info['exact_optimum']:
+                raise RuntimeError(f'Dataset verification failed: {fname}')
+
+            name = f'{n}-{profile}'
+            cases[name] = jobs
+            scaling_optima[name] = optimum
+
+            manifest['generated_files'][fname] = {
+                'instance': name,
+                'sha256': info['sha256'],
+                'rows': len(jobs),
+                'exact_optimum': optimum,
+                'derived': True,
+                'provenance': 'Phase 3 synthetic scaling dataset'
+            }
     (DATA/'PHASE4_DATA_MANIFEST.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
     expected={'25-best':25,'25-average':11,'25-worst':1,'60-best':60,'60-average':28,'60-worst':1,'111-best':111,'111-average':52,'111-worst':1,'111-original-PTSP':3}
+    expected.update(scaling_optima)
     for name,jobs in cases.items():
         val=len(exact_greedy(jobs))
         if val!=expected[name]:raise AssertionError(f'{name} expected {expected[name]}, found {val}')
@@ -245,7 +283,11 @@ def statistical_tests(raw,prefix='phase4'):
         lo,hi=ci95(x)
         rows.append({'instance':name,'test':'Paired Wilcoxon signed-rank (GA > Random-Repaired Search)','null_hypothesis':'median paired performance difference = 0','n_paired':len(x),'n_nonzero':len(nonzero),'wins_GA':npos,'ties':ntie,'wins_random':nneg,'mean_GA_minus_random':np.mean(x),'paired_diff_ci95_low':lo,'paired_diff_ci95_high':hi,'wilcoxon_stat':wstat,'p_one_sided':p,'rank_biserial':rbc,'status':'not testable: all differences zero' if not len(nonzero) else 'tested'})
     out=pd.DataFrame(rows)
-    out['p_bonferroni_10_instances']=np.minimum(out['p_one_sided']*len(out),1)
+    # Adjust for the actual number of benchmark comparisons.
+    out['bonferroni_num_comparisons'] = len(out)
+    out['p_bonferroni_adjusted'] = np.minimum(
+        out['p_one_sided'] * len(out), 1.0
+    )
     out.to_csv(RESULTS/f'{prefix}_statistics.csv',index=False,float_format='%.9g')
     return out
 
@@ -282,11 +324,17 @@ def environment():
         x=Path('/sys/fs/cgroup/memory.max').read_text().strip()
         if x!='max':memlimit=int(x)
     except OSError:pass
-    return {'execution_environment':('Measured on an isolated Linux execution environment, NOT the student Windows computer. Re-run for Windows-specific results.' if sys.platform.startswith('linux') else 'Measured on the current machine; confirm CPU/RAM and Windows environment before final submission.'),'utc_timestamp':datetime.now(timezone.utc).isoformat(),'python_version':sys.version.split()[0],'operating_system':platform.platform(),'cpu_model':cpu_name,'cpu_logical_count':os.cpu_count(),'ram_host_total_bytes_if_available':ram_total,'container_memory_limit_bytes_if_available':memlimit,'pandas':pd.__version__,'numpy':np.__version__,'matplotlib':matplotlib.__version__,'scipy':__import__('scipy').__version__,'benchmark_original_csv_sha256':sha256(BASE),'phase3_github_alg_blob_sha':git_blob_sha(ROOT/'alg.py'),'base_ga_settings':BASE_CFG,'final_seeds':SEEDS,'tuning_seeds':TUNE_SEEDS,'final_run_count_per_instance_per_stochastic_method':30,'tuning_instance_sizes':[40,80],'tuning_population_sizes':POPULATIONS,'tuning_mutation_rates':MUTATIONS,'timings_use':'time.perf_counter wall time on this machine; rerunning changes timings','core_source_repository':'https://github.com/khaledAlzeer/task-scheduling-ga-greedy','original_git_branch':'main','reference_commit':'265f7a3','random_baseline_budget':'number of evaluated masks equals GA evaluations in the matched instance/seed; GA may stop early','relative_gap_for_maximization':'100*(exact_optimum - achieved)/exact_optimum, always >= 0'}
+    return {'execution_environment':('Measured on an isolated Linux execution environment, NOT the student Windows computer. Re-run for Windows-specific results.' if sys.platform.startswith('linux') else 'Measured on the current machine; confirm CPU/RAM and Windows environment before final submission.'),'utc_timestamp':datetime.now(timezone.utc).isoformat(),'python_version':sys.version.split()[0],'operating_system':platform.platform(),'cpu_model':cpu_name,'cpu_logical_count':os.cpu_count(),'ram_host_total_bytes_if_available':ram_total,'container_memory_limit_bytes_if_available':memlimit,'pandas':pd.__version__,'numpy':np.__version__,'matplotlib':matplotlib.__version__,'scipy':__import__('scipy').__version__,'benchmark_original_csv_sha256':sha256(BASE),'phase3_github_alg_blob_sha':git_blob_sha(ROOT/'alg.py'),'base_ga_settings':BASE_CFG,'final_seeds':SEEDS,'tuning_seeds':TUNE_SEEDS,'final_run_count_per_instance_per_stochastic_method':30,'tuning_instance_sizes':[40,80],'tuning_population_sizes':POPULATIONS,'tuning_mutation_rates':MUTATIONS,'timings_use':'time.perf_counter wall time on this machine; rerunning changes timings','core_source_repository':'https://github.com/khaledAlzeer/task-scheduling-ga-greedy','original_git_branch':'main','reference_commit':'265f7a3','phase3_scaling_reference_commit':'5c1b2d8','expected_final_cases':26,'expected_final_records':2340,'dataset_provenance':'111 source intervals; 200-1000 synthetically extended in Phase 3','random_baseline_budget':'number of evaluated masks equals GA evaluations in the matched instance/seed; GA may stop early','relative_gap_for_maximization':'100*(exact_optimum - achieved)/exact_optimum, always >= 0'}
 
 
 def verification(raw,tuning,best):
-    assert len(raw)==10*30*3 and len(tuning)==2*9*30
+    assert len(best) == 26, f'Expected 26 cases, got {len(best)}'
+    assert len(raw) == len(best) * len(SEEDS) * 3, (
+        f'Expected {len(best) * len(SEEDS) * 3} final rows, got {len(raw)}'
+    )
+    assert len(tuning) == 2 * len(POPULATIONS) * len(MUTATIONS) * len(TUNE_SEEDS), (
+        f'Unexpected tuning row count: {len(tuning)}'
+    )
     for name,g in raw.groupby('instance'):
         assert len(g)==90 and len(g[g.algorithm=='GA'])==30
         assert np.all(g['fitness']<=g['exact_optimum'])

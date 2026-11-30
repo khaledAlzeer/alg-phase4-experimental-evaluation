@@ -70,17 +70,17 @@ summ=pd.read_csv(ROOT/'results/phase4_summary.csv')
 tun=pd.read_csv(ROOT/'results/phase4_tuning_runs.csv')
 env=json.loads((ROOT/'results/phase4_environment.json').read_text())
 checks=json.loads((ROOT/'results/phase4_verification.json').read_text())
-assert len(raw)==900 and len(tun)==540 and raw.feasible.astype(bool).all() and checks['passed']
+assert len(raw)==2340 and raw.instance.nunique()==26 and len(tun)==540 and raw.feasible.astype(bool).all() and checks['passed'], 'Expanded Windows results must exist before PDF generation.'
 
 figure_info=[
- ('fig01_convergence.png','Figure 1: GA convergence','X: generation (0 to 100; runs ending early are padded flat). Y: mean best-so-far feasible task count (maximize).','Three GA curves for 60-average, 111-average, and 111-best; faint bands show 2.5th-97.5th run percentiles. A rising curve means improved solutions; a flat line shows stagnation or early completion. Data: phase4_convergence_history.csv.'),
- ('fig02_objective_comparison.png','Figure 2: quality across methods','X: ten benchmark instances. Y: mean number of scheduled tasks across 30 observations (maximize).','Three side-by-side bars per instance: GA, Random-Repaired Search, and exact Greedy. Exact Greedy is the proven optimum for the simplified unweighted one-resource model. Higher bars are better. Data: phase4_summary.csv.'),
- ('fig03_execution_time.png','Figure 3: runtime comparison','X: ten benchmark instances. Y: mean elapsed seconds multiplied by 1000, shown as milliseconds on a LOGARITHMIC scale (lower is better).','Compares actual Windows per-run wall-clock times for GA, random search and exact Greedy. Values are hardware-dependent; very small Greedy timings are particularly sensitive to timer noise. Data: phase4_summary.csv.'),
- ('fig04_fitness_boxplot.png','Figure 4: repeated-run variability','X: six selected nondegenerate benchmark instances, with GA and Random-Repaired Search side-by-side for each. Y: fitness as percent of exact optimum (100% is optimal; higher is better).','Shows medians, quartiles, whiskers and outliers from 30 seeds per stochastic method. Zero-variability/full-overlap cases were omitted to keep the plot readable. Data: phase4_run_level.csv.'),
- ('fig05_best_schedule.png','Figure 5: selected interval schedule','X: benchmark numeric start/finish times (NOT seconds of CPU runtime or clock time). Y: selected task IDs for the best recorded GA run on 25-average.','Each horizontal bar begins at the task start and ends at its finish. Bars do not overlap. This visual supports feasibility; it is not a runtime graph. Data: phase4_best_solutions.json.'),
+ ('fig01_convergence.png','Figure 1: GA convergence','X: generation (0 to 100; runs ending early are padded flat). Y: mean best-so-far feasible task count (maximize).','Four GA curves for 111-average, 400-average, 1000-average and 1000-best; faint bands show 2.5th-97.5th run percentiles. A rising curve means improved solutions; a flat line shows stagnation or early completion. Data: phase4_convergence_history.csv.'),
+ ('fig02_objective_comparison.png','Figure 2: quality across methods','X: 26 benchmark instances. Y: mean number of scheduled tasks across 30 observations (maximize).','Three side-by-side bars per instance: GA, Random-Repaired Search, and exact Greedy. Exact Greedy is the proven optimum for the simplified unweighted one-resource model. Higher bars are better. Data: phase4_summary.csv.'),
+ ('fig03_execution_time.png','Figure 3: runtime comparison','X: 26 benchmark instances. Y: mean elapsed seconds multiplied by 1000, shown as milliseconds on a LOGARITHMIC scale (lower is better).','Compares actual Windows per-run wall-clock times for GA, random search and exact Greedy. Values are hardware-dependent; very small Greedy timings are particularly sensitive to timer noise. Data: phase4_summary.csv.'),
+ ('fig04_fitness_boxplot.png','Figure 4: repeated-run variability','X: six representative average-overlap benchmark instances including 200-1000 tasks, with GA and Random-Repaired Search side-by-side for each. Y: fitness as percent of exact optimum (100% is optimal; higher is better).','Shows medians, quartiles, whiskers and outliers from 30 seeds per stochastic method. Zero-variability/full-overlap cases were omitted to keep the plot readable. Data: phase4_run_level.csv.'),
+ ('fig05_best_schedule.png','Figure 5: selected interval schedule','X: benchmark numeric start/finish times (NOT seconds of CPU runtime or clock time). Y: selected task IDs for the best recorded GA run on 1000-extended.','Each horizontal bar begins at the task start and ends at its finish. Bars do not overlap. This visual supports feasibility; it is not a runtime graph. Data: phase4_best_solutions.json.'),
  ('fig06_parameter_heatmap.png','Figure 6: population/mutation heatmap','X: per-bit mutation rate (0.01, 0.05, 0.10). Y: population size (20, 30, 60). Cell color/annotation: mean relative gap in %, LOWER is better.','Uses 80-task tuning-only data; each cell aggregates 30 GA runs. It evaluates parameter sensitivity, not final test-set improvements. Data: phase4_tuning_summary.csv.'),
  ('fig07_mutation_sensitivity.png','Figure 7: mutation-rate sensitivity','X: per-bit mutation rate. Y: mean relative optimality gap (%) on tuning-only 80-task instance; LOWER is better.','Separate lines for populations 20, 30 and 60; graph shows whether larger mutation changes solution quality under each population size. Data: phase4_tuning_summary.csv.'),
- ('fig08_gap_by_size.png','Figure 8: relative gap by size','X: number of tasks (25, 60, 111). Y: GA mean relative gap (%) against proven exact Greedy optimum; LOWER is better.','Lines are best/average/worst OVERLAP PROFILES (not theoretical best/average/worst computational complexity). Shows size and overlap sensitivity of the default GA configuration. Data: phase4_summary.csv.'),
+ ('fig08_gap_by_size.png','Figure 8: relative gap by size','X: number of tasks (25, 60, 111, 200, 400, 800, 1000). Y: GA mean relative gap (%) against proven exact Greedy optimum; LOWER is better.','Lines are best/average/worst OVERLAP PROFILES (not theoretical best/average/worst computational complexity). Shows size and overlap sensitivity of the default GA configuration. Data: phase4_summary.csv.'),
 ]
 fig_by_name={n:(title,axes,meaning) for n,title,axes,meaning in figure_info}
 
@@ -88,7 +88,7 @@ root_desc={
  '.gitignore':'Git exclusions for .venv, cache and secret files; protects clean version control.',
  'alg.py':'UNCHANGED Phase 3 genetic algorithm, exact earliest-finish Greedy, feasibility repair and validation. Core source reference.',
  'data_io.py':'UNCHANGED Phase 3 import/validation utilities for original .dat, CSV, Excel, text input.',
- 'phase4_experiments.py':'Main measured experiment runner: 900 final records, 540 tuning runs, statistical calculations, reproducible seeds and checks.',
+ 'phase4_experiments.py':'Main measured experiment runner: 2340 final records, 540 tuning runs, statistical calculations, reproducible seeds and checks.',
  'phase4_plots.py':'Creates the eight scientific PNG figures from saved experimental CSVs.',
  'phase4_report.py':'Regenerates Phase4_Experimental_Evaluation_Report.pdf from Windows CSV measurements, figures and hardware file.',
  'phase4_file_guide.py':'Regenerates this file-by-file and figure-by-figure instructor guide; scans the current project folder.',
@@ -105,23 +105,26 @@ root_desc={
  'Phase4_Project_File_Guide.pdf':'THIS English file guide: every file, folder, figure axis, screenshot and reproducibility flow.',
 }
 result_desc={
- 'phase4_run_level.csv':'PRIMARY: 900 individual runs; instance, algorithm, seed, fitness, proven optimum, gap, elapsed seconds, feasibility, evaluations, selected task IDs.',
- 'phase4_summary.csv':'PRIMARY: 30 result groups (10 cases x 3 methods); best, mean, sample SD, worst, 95% confidence limits, mean time and feasible %.',
+ 'phase4_run_level.csv':'PRIMARY: 2340 individual runs; instance, algorithm, seed, fitness, proven optimum, gap, elapsed seconds, feasibility, evaluations, selected task IDs.',
+ 'phase4_summary.csv':'PRIMARY: 78 result groups (26 cases x 3 methods); best, mean, sample SD, worst, 95% confidence limits, mean time and feasible %.',
  'phase4_statistics.csv':'PRIMARY: per-instance paired Wilcoxon GA-vs-random results, p-values, rank-biserial effect size and adjusted p-values.',
- 'phase4_paired_runs.csv':'300 seed-index GA/random pairs with matched number of objective evaluations and objective differences.',
- 'phase4_convergence_history.csv':'Best-so-far GA fitness at every generation for all 300 GA runs.',
+ 'phase4_paired_runs.csv':'780 seed-index GA/random pairs with matched number of objective evaluations and objective differences.',
+ 'phase4_convergence_history.csv':'Best-so-far GA fitness at every generation for all 780 GA runs.',
  'phase4_best_solutions.json':'Best observed GA chromosome/schedule per instance, selected jobs and coordinates for Figure 5.',
  'phase4_tuning_runs.csv':'PRIMARY: 540 individual GA tuning runs on 40-/80-task separate cases; parameters, seed, gap, time.',
  'phase4_tuning_summary.csv':'18 groups (2 tuning cases x 9 settings), mean fitness, SD, gap, time and 95% confidence limits.',
  'phase4_tuning_histories.csv':'Best-so-far GA fitness by generation across all 540 tuning runs.',
  'phase4_tuning_selection.json':'Descriptive choice of population/mutation using tuning-only data; NOT a tested final performance gain.',
  'phase4_environment.json':'Exact run timestamp, Windows OS/Python/library metadata, 30 seeds, GA settings, random-baseline budget and source hashes.',
- 'phase4_verification.json':'Assertions that 900/540 counts, all-feasible outputs, source hashes, deterministic replay checks passed.',
+ 'phase4_verification.json':'Assertions that 2340/540 counts, all-feasible outputs, source hashes, deterministic replay checks passed.',
  'phase4_independent_audit.json':'Independent verification record: recomputed means, sample SDs, runtime, gap, seeds, feasibility and source digests.',
- 'phase4_windows_full_run_log.txt':'REAL Windows terminal text log from 900 final + 540 tuning measurements, including VERIFIED.',
+ 'phase4_windows_scaled_full_run_log.txt':'NEW expanded Windows 26-case full run terminal log: 2340 final + 540 tuning records, captured from the student machine.',
+ 'phase4_windows_scaled_tests_log.txt':'NEW genuine test output from the expanded 26-case project.',
+ 'phase4_windows_scaled_plots_log.txt':'NEW figure-generation log after expanded CSV collection.',
+ 'phase4_windows_full_run_log.txt':'HISTORICAL 2026-11-25 Windows terminal log: 900 final + 540 tuning measurements, BEFORE scaling.',
  'phase4_windows_hardware.txt':'REAL Windows PowerShell evidence: i7-13620H, 15.73 GB RAM, Windows 11 Pro. Text encoded UTF-16.',
- 'phase4_windows_packages.txt':'Installed Windows .venv packages and exact versions from pip freeze.',
- 'phase4_windows_plots_log.txt':'REAL Windows plot-generation output confirming eight created PNG files and their byte sizes.',
+ 'phase4_windows_packages.txt':'Recorded package versions from the historical 2026-11-25 Windows environment; refresh if dependencies change.',
+ 'phase4_windows_plots_log.txt':'HISTORICAL pre-expansion plot generation log for the old eight PNGs.',
  'quick_smoke_check_3_seeds.zip':'OPTIONAL archive of twelve quick_* smoke-check files (3 seeds per case); NOT 30-run submission findings.',
 }
 
@@ -131,14 +134,15 @@ def desc_path(rel):
     if rel.startswith('data/'):
         if name=='Data_10_51_111_66.dat':return 'Original Mathprog-ORlib PTSP .dat source; Jobs=111 extraction, not the full staffing problem solved here.'
         if name=='Khaled_Activity_Selection_Dataset_111.csv':return 'Original-derived 111 intervals, with task IDs; source checksum verified; 3 columns.'
-        if name=='PHASE4_DATA_MANIFEST.json':return 'Provenance, generated scenario names, row counts and SHA-256 data fingerprints.'
-        if name.startswith('tuning-'):return 'Separate synthetic non-overlapping tuning-only job intervals; held out from the 10 final instances.'
-        m=re.fullmatch(r'Khaled_Phase3_(25|60|111)_(best|average|worst)\.csv',name)
+        if name in ('PHASE4_DATA_MANIFEST.json','PHASE3_SCALING_MANIFEST.json'):return 'Verified data provenance, 111-task source, synthetic extension rules, SHA-256 fingerprints and exact optima.'
+        if name.startswith('Khaled_Phase3_extended_'):return 'Synthetic repeat-and-time-shift interval extension from the 111-task source; independently fingerprinted, not an original published PTSP instance.'
+        if name.startswith('tuning-'):return 'Separate synthetic non-overlapping tuning-only job intervals; held out from the 26 final instances.'
+        m=re.fullmatch(r'Khaled_Phase3_(25|60|111|200|400|800|1000)_(best|average|worst)\.csv',name)
         if m:return f'{m.group(1)}-task {m.group(2)}-overlap derived instance; same Phase 3 deterministic generation rule and SHA-256.'
     if rel.startswith('figures/') and name in fig_by_name:return fig_by_name[name][0]+'; actual measured graph generated by phase4_plots.py.'
     if rel.startswith('results/'):return result_desc.get(name,'Auxiliary saved result or log file; inspect the raw content before interpretation.')
     if rel.startswith('screenshots/'):
-        if name=='01_unit_tests_windows.png':return 'Genuine student-captured Windows VS Code/Git Bash screenshot of all 19 unit tests passing.'
+        if name=='01_unit_tests_windows.png':return 'Genuine student-captured Windows VS Code/Git Bash screenshot of the original 19 unit tests passing.'
         if name=='SCREENSHOT_README.md':return 'Evidence status and truthful list of desktop screenshots still to capture.'
         return 'Screenshot provided in the project; confirm source and purpose before submission.'
     if rel.startswith('reference/'):
@@ -158,10 +162,10 @@ para('<b>Task Scheduling using a Genetic Algorithm with Greedy Feasibility Repai
 para('This companion document provides a transparent map of the ACTUAL supplied Phase 4 project. Every graph and recorded metric comes from the bundled code and datasets; no imaginary desktop screenshots are presented.')
 para('<b>Environment used for final measurements:</b> Windows 11 Pro, 13th Gen Intel Core i7-13620H, 15.73 GB RAM, Python 3.13.6, VS Code and Git Bash (from student-provided Windows WMI and environment logs).')
 make_table(['Verified fact','Evidence'],[
- ('Final evaluation','900 saved rows = 300 GA + 300 Random-Repaired + 300 Greedy timing repetitions'),
+ ('Final evaluation','2340 saved rows = 780 GA + 780 Random-Repaired + 780 Greedy timing repetitions'),
  ('Parameter experiments','540 GA runs = 2 sizes x 9 configurations x 30 independent random seeds'),
  ('Feasibility','100% of final schedules feasible in run-level CSV'),
- ('Tests','19 Windows unittest checks passed; original screenshot in screenshots/'),
+ ('Tests','Historical 19-test screenshot archived; rerun expanded suite and capture new genuine screenshot'),
  ('Scientific figures','8 PNGs from stored CSV/JSON; see detailed axis descriptions in this guide'),
  ('Important outstanding items','Actual group member contribution descriptions; additional true Windows screenshot evidence'),
 ],[160,346])
@@ -171,10 +175,10 @@ pg()
 h1('1. Folder structure and reading order')
 make_table(['Folder','Contents and purpose'],[
  ('Project root','Runnable Python scripts, dependency list, PDF report, instructor guide, README/checklist and archive manifest.'),
- ('data/','One PTSP .dat file, one 111-job interval CSV, nine Phase 3-derived overlap profiles, two tuning-only CSVs and their provenance manifest.'),
- ('results/','Primary 900/540 run CSVs, summary statistics, convergence histories, Windows environment details, validation and terminal evidence. Three-seed quick-test outputs are archived separately.'),
+ ('data/','One PTSP source extract, 9 baseline overlap profiles, 16 verified Phase 3 synthetic scaling cases (200-1000), two tuning-only CSVs and provenance manifests.'),
+ ('results/','Primary 2340/540 run CSVs, summary statistics, convergence histories, Windows environment details, validation and terminal evidence. Three-seed quick-test outputs are archived separately.'),
  ('figures/','Eight final Matplotlib PNG graphs automatically generated from stored numerical results, not manually drawn.'),
- ('screenshots/','Genuine captured Windows screens. Present: a 19-test terminal screenshot; other captures are listed as outstanding.'),
+ ('screenshots/','Genuine captured Windows screens. Present: a historical pre-expansion 19-test terminal screenshot; other captures are listed as outstanding.'),
  ('reference/','Original course Phase 4 instructions.'),
  ('Local .venv/ (excluded)','Python virtual environment lives only on the student computer; deliberately not shipped or deployed.'),
 ],[148,358])
@@ -201,7 +205,7 @@ pg()
 
 h1('3. data/ - benchmark files, one by one')
 make_table(['File in data/','Source or scenario role'],[(p.split('/',1)[1],desc_path(p)) for p in path_groups['data']],[218,288])
-para('<b>Provenance:</b> the original source is the Mathprog-ORlib PTSP archive ptask.zip, member Data_10_51_111_66.dat, Jobs=111. Only time intervals were extracted; staff qualification constraints of the original PTSP were NOT solved. The nine scenarios are documented derivations, not ten independent published benchmarks.')
+para('<b>Provenance:</b> the original source is the Mathprog-ORlib PTSP archive ptask.zip, member Data_10_51_111_66.dat, Jobs=111. Only time intervals were extracted; staff qualification constraints of the original PTSP were NOT solved. All 25 constructed and synthetically extended scenarios originate in one 111-task extract; they are not independent externally published benchmarks.')
 para('<b>Best / average / worst</b> refers to constructed interval overlap conditions: consecutive jobs / moderate seeded overlap / common start time. These labels do not describe theoretical time complexity. The 40/80 jobs are tuning-only, separate from the 25/60/111 final cases.')
 pg()
 
@@ -227,8 +231,8 @@ h1('6. screenshots/ - real evidence, not figures')
 make_table(['Actual file','What can correctly be claimed'],[(p.split('/',1)[1],desc_path(p)) for p in path_groups['screenshots']],[204,302])
 if (ROOT/'screenshots/01_unit_tests_windows.png').exists():
     story.append(pic(ROOT/'screenshots/01_unit_tests_windows.png',maxw=506,maxh=258))
-    story.append(P('Screenshot S1: direct Windows terminal capture, python -m unittest -v test_alg test_phase4; 19 tests passed in 0.051 seconds. Not generated synthetically.','caption'))
-para('<b>Still needed before hand-in:</b> a genuine screen capture showing full 900/540 run VERIFIED terminal output, a capture of a generated figure opened on Windows, and the corrected read-only Streamlit Dashboard showing GROUPED comparison bars. These are <b>not included</b> in the source archive and are not depicted as existing files.')
+    story.append(P('Screenshot S1: direct Windows terminal capture, python -m unittest -v test_alg test_phase4; 19 tests passed before expansion (historical screenshot). Not generated synthetically.','caption'))
+para('<b>Still needed before hand-in:</b> a genuine screen capture showing full 2340/540 run VERIFIED terminal output, a capture of a generated figure opened on Windows, and the corrected read-only Streamlit Dashboard showing GROUPED comparison bars. These are <b>not included</b> in the source archive and are not depicted as existing files.')
 para('<b>Distinction:</b> figures/figNN_*.png is a chart output saved programmatically, while screenshots/ contains direct captures of what the student saw in VS Code, PowerShell or the browser. Logs are helpful reproducibility evidence but do not substitute for requested screenshots.')
 pg()
 
@@ -240,7 +244,7 @@ make_table(['Step','Command from ALG_Phase4_Project/'],[
  ('Activate (Windows Git Bash)','source .venv/Scripts/activate'),
  ('Install exact project dependencies','python -m pip install -r requirements.txt'),
  ('Verify code/test behavior','python -m unittest -v test_alg test_phase4'),
- ('Repeat 900 final + 540 tuning','python -u phase4_experiments.py'),
+ ('Repeat 2340 final + 540 tuning','python -u phase4_experiments.py'),
  ('Recreate eight PNG graphs','python -u phase4_plots.py'),
  ('Recreate scientific PDF','python phase4_report.py'),
  ('Verify saved measurements independently','python phase4_audit.py'),
@@ -250,7 +254,7 @@ make_table(['Step','Command from ALG_Phase4_Project/'],[
 ],[189,317])
 para('All regeneration tools are saved in the same standalone Phase 4 folder. The Streamlit UI is <b>read-only</b>; it does not execute or silently recompute benchmark runs. Rerunning phase4_experiments.py will generate fresh measured times for the machine on which it is run. Never mix timings from multiple devices in one unlabeled dataset.')
 h2('9. Submission integrity notes')
-para('<b>Real results:</b> 900 final runs, 540 tuning observations and all associated descriptive figures have been inspected and reproduced from the archived Windows measurements. <b>Scientific limit:</b> the exact Greedy is optimal for this unweighted one-resource problem; GA should not claim to outperform it. <b>Team contribution table:</b> no individual role is invented; all three named members must confirm their own actual participation before the university submission.')
+para('<b>Real results:</b> 2340 final runs, 540 tuning observations and all associated descriptive figures have been inspected and reproduced from the archived Windows measurements. <b>Scientific limit:</b> the exact Greedy is optimal for this unweighted one-resource problem; GA should not claim to outperform it. <b>Team contribution table:</b> no individual role is invented; all three named members must confirm their own actual participation before the university submission.')
 para('<b>Deployment plan:</b> GitHub and Streamlit deployment should take place after the user has approved the final files and evidence. The original Phase 3 live project is left unchanged.')
 
 if __name__=='__main__':

@@ -3,16 +3,17 @@
 - [x] Python GA core is byte-identical to Phase 3 GitHub `alg.py`.
 - [x] Original 111-task CSV SHA-256 matches Phase 3 GitHub manifest.
 - [x] Original .dat intervals and derived dataset fingerprints checked.
-- [x] 12 original unit tests and 7 new validation tests passed in measurement environment.
-- [x] 30 different seeds × 10 final instances for GA.
+- [x] 12 original and 8 Phase 4 unit tests passed on Windows (20/20).
+- [x] 30 seeds across 26 final instances for GA (780 GA runs; 2,340 final records across three methods).
 - [x] Matched-evaluation Random-Repaired Search, and exact Greedy baseline.
 - [x] Raw individual trials, 95% CIs, descriptive and paired statistics saved.
-- [x] Independent audit program passed 18 checks for values/counts/source fingerprints.
+- [x] Independent audit program passed all 19 checks for values, counts, feasibility and source fingerprints.
 - [x] Sensitivity on two parameters with separate 40/80 tuning-only instances.
 - [x] Convergence, objective, runtime, boxplot, best schedule and tuning figures created.
 - [x] Evidence-based Windows PDF report updated from the student CSVs.
 - [x] Full experimental evaluation rerun on student Windows machine; CPU/RAM/OS and library versions recorded.
-- [x] Capture actual Windows terminal screenshot with 19/19 passing tests.
+- [x] Preserve the original Windows screenshot showing 19 historical tests.
+- [ ] Capture an updated Windows screenshot showing 20/20 expanded tests.
 - [ ] Add actual Windows screenshots for full experiment output and plots/dashboard after the grouped-bar fix.
 - [ ] Confirm actual contribution statements for all three members, update PDF.
 - [x] Generate Windows-measurement-based PDF report and separate per-file figure guide.

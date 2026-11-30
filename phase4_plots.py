@@ -11,7 +11,10 @@ from matplotlib.ticker import MaxNLocator
 ROOT=Path(__file__).resolve().parent
 RES=ROOT/'results';FIG=ROOT/'figures';FIG.mkdir(exist_ok=True)
 COLORS={'GA':'#147D90','Random-Repaired Search':'#D08B45','Exact Greedy':'#34445C'}
-LABELS=['25-best','25-average','25-worst','60-best','60-average','60-worst','111-best','111-average','111-worst','111-original-PTSP']
+def sort_instance(name):
+    parts=str(name).split('-',1)
+    if len(parts)!=2 or not parts[0].isdigit():return (9999,9,str(name))
+    return (int(parts[0]), {'best':0,'average':1,'worst':2,'extended':3,'original-PTSP':4}.get(parts[1],8),str(name))
 
 def stylize(ax,grid=True):
     ax.spines[['top','right']].set_visible(False)
@@ -32,21 +35,23 @@ def mean_history(history,name,max_gen=100):
 def main():
     raw=pd.read_csv(RES/'phase4_run_level.csv')
     summary=pd.read_csv(RES/'phase4_summary.csv')
+    LABELS=sorted(summary.instance.unique(),key=sort_instance)
+    assert len(LABELS)==26, 'Run the expanded Phase 4 experiments before generating new plots.'
     history=pd.read_csv(RES/'phase4_convergence_history.csv')
     tune=pd.read_csv(RES/'phase4_tuning_summary.csv')
     best=json.loads((RES/'phase4_best_solutions.json').read_text())
 
     # 01 | mean convergence with run variability; early-stop trajectories padded flat.
     fig,ax=plt.subplots(figsize=(9.5,5.4))
-    for name,col in [('60-average','#C27D31'),('111-average','#147D90'),('111-best','#3D5271')]:
+    for name,col in [('111-average','#C27D31'),('400-average','#147D90'),('1000-average','#3D5271'),('1000-best','#A65B7B')]:
         x,m=mean_history(history,name)
         ax.plot(x,m.mean(axis=0),label=f'{name} (opt={int(raw[raw.instance==name].exact_optimum.iloc[0])})',lw=2.1,color=col)
         ax.fill_between(x,np.percentile(m,2.5,axis=0),np.percentile(m,97.5,axis=0),alpha=.10,color=col)
     ax.set(title='Fig. 1 | GA best-so-far convergence across 30 independent seeds',xlabel='Generation (early-stopped runs padded flat)',ylabel='Selected task count (maximize)')
     stylize(ax);ax.legend(loc='lower right');save(fig,'fig01_convergence.png')
 
-    # 02 | objectives for ALL 10 cases.
-    fig,ax=plt.subplots(figsize=(12.2,5.5));x=np.arange(len(LABELS));w=.26
+    # 02 | objectives for ALL 26 cases.
+    fig,ax=plt.subplots(figsize=(max(14,0.78*len(LABELS)),6.5));x=np.arange(len(LABELS));w=.26
     for offset,algo in zip([-w,0,w],['GA','Random-Repaired Search','Exact Greedy']):
         y=[summary[(summary.instance==case)&(summary.algorithm==algo)]['mean'].iloc[0] for case in LABELS]
         ax.bar(x+offset,y,w,label=algo,color=COLORS[algo],zorder=3)
@@ -55,7 +60,7 @@ def main():
     stylize(ax);ax.legend(ncol=3,loc='upper left');save(fig,'fig02_objective_comparison.png')
 
     # 03 | microsecond vs ms; log scale helps show all three (some exact times tiny).
-    fig,ax=plt.subplots(figsize=(12.2,5.6))
+    fig,ax=plt.subplots(figsize=(max(14,0.78*len(LABELS)),6.2))
     for algo in ['GA','Random-Repaired Search','Exact Greedy']:
         y=[summary[(summary.instance==case)&(summary.algorithm==algo)]['time_mean_seconds'].iloc[0] for case in LABELS]
         ax.plot(x,np.maximum(np.array(y)*1e3,1e-6),marker='o',label=algo,color=COLORS[algo],lw=2)
@@ -64,7 +69,7 @@ def main():
     stylize(ax);ax.legend(loc='upper left');save(fig,'fig03_execution_time.png')
 
     # 04 | per-run objectives scaled to fraction of optimum for all hardish cases.
-    cases=['25-best','25-average','60-best','60-average','111-best','111-average']
+    cases=['60-average','111-average','200-average','400-average','800-average','1000-average']
     fig,ax=plt.subplots(figsize=(11.5,5.5))
     positions=[];values=[];colors=[]
     for k,case in enumerate(cases):
@@ -79,14 +84,14 @@ def main():
     ax.plot([],[],color=COLORS['GA'],lw=7,label='GA');ax.plot([],[],color=COLORS['Random-Repaired Search'],lw=7,label='Random-Repaired Search')
     ax.legend(loc='lower left');save(fig,'fig04_fitness_boxplot.png')
 
-    # 05 | 25-average best GA feasible schedule, times numeric benchmark units.
-    sol=best['25-average'];chosen=sol['selected_jobs']
+    # 05 | synthetic 1000-extended best GA schedule, benchmark time units.
+    sol=best['1000-extended'];chosen=sol['selected_jobs']
     fig,ax=plt.subplots(figsize=(9.5,max(4.5,.38*len(chosen)+1.6)))
     for i,j in enumerate(chosen):
         ax.barh(i,j['finish']-j['start'],left=j['start'],height=.66,color=COLORS['GA'])
         ax.text(j['start'],i,j['task_id'],va='center',ha='left',fontsize=9,color='white',fontweight='bold')
     ax.set_yticks(range(len(chosen)));ax.set_yticklabels([j['task_id'] for j in chosen]);ax.invert_yaxis()
-    ax.set(title=f'Fig. 5 | Best GA schedule for 25-average (seed {sol["seed"]}): {sol["fitness"]}/{sol["exact_optimum"]} tasks',xlabel='Time (benchmark numeric units; not wall-clock time)')
+    ax.set(title=f'Fig. 5 | Best GA schedule for 1000-extended (seed {sol["seed"]}): {sol["fitness"]}/{sol["exact_optimum"]} tasks',xlabel='Time (benchmark numeric units; not wall-clock time)')
     stylize(ax);save(fig,'fig05_best_schedule.png')
 
     # 06 | 3 x 3 sensitivity matrix on tuning-only 80-job no-overlap case.
@@ -113,8 +118,8 @@ def main():
     # 08 | main GA gap by task count and difficulty profile (fixed settings).
     fig,ax=plt.subplots(figsize=(8.8,5.2))
     for label,col in [('best','#3D5271'),('average','#147D90'),('worst','#C27D31')]:
-        yy=[summary[(summary.instance==f'{n}-{label}')&(summary.algorithm=='GA')]['mean_gap_percent'].iloc[0] for n in [25,60,111]]
-        ax.plot([25,60,111],yy,marker='o',lw=2.2,label=f'{label.title()} overlap profile',color=col)
+        yy=[summary[(summary.instance==f'{n}-{label}')&(summary.algorithm=='GA')]['mean_gap_percent'].iloc[0] for n in [25,60,111,200,400,800,1000]]
+        ax.plot([25,60,111,200,400,800,1000],yy,marker='o',lw=2.2,label=f'{label.title()} overlap profile',color=col)
     ax.set(title='Fig. 8 | GA relative optimality gap by size and overlap profile',xlabel='Number of input tasks',ylabel='Mean gap from exact optimum (%, lower is better)')
     ax.xaxis.set_major_locator(MaxNLocator(integer=True));stylize(ax);ax.legend();save(fig,'fig08_gap_by_size.png')
     print('Generated 8 plots from REAL saved CSV data:')

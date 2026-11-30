@@ -1,6 +1,6 @@
 {
   "execution_environment": "Measured on the current machine; confirm CPU/RAM and Windows environment before final submission.",
-  "utc_timestamp": "2026-11-25T09:48:54.676653+00:00",
+  "utc_timestamp": "2026-11-30T09:13:06.651916+00:00",
   "python_version": "3.13.6",
   "operating_system": "Windows-11-10.0.26300-SP0",
   "cpu_model": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
@@ -105,6 +105,10 @@
   "core_source_repository": "https://github.com/khaledAlzeer/task-scheduling-ga-greedy",
   "original_git_branch": "main",
   "reference_commit": "265f7a3",
+  "phase3_scaling_reference_commit": "5c1b2d8",
+  "expected_final_cases": 26,
+  "expected_final_records": 2340,
+  "dataset_provenance": "111 source intervals; 200-1000 synthetically extended in Phase 3",
   "random_baseline_budget": "number of evaluated masks equals GA evaluations in the matched instance/seed; GA may stop early",
   "relative_gap_for_maximization": "100*(exact_optimum - achieved)/exact_optimum, always >= 0",
   "actual_final_seeds": [

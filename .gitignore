@@ -24,3 +24,7 @@ Desktop.ini
 # Intentionally NOT ignored: data/, results/, figures/, screenshots/,
 # requirements.txt, academic reports, and the Streamlit dashboard.
 # These are needed for verifiability and for the hosted dashboard to work.
+
+# Local-only scaling tools and quick experiment outputs
+/apply_phase4_scaling_updates.py
+/results/quick_*

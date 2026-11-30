@@ -1,0 +1,127 @@
+25-best             n= 25  GA mean=25.00  opt=25
+25-average          n= 25  GA mean=10.80  opt=11
+25-worst            n= 25  GA mean=1.00  opt=1
+60-best             n= 60  GA mean=58.30  opt=60
+60-average          n= 60  GA mean=27.03  opt=28
+60-worst            n= 60  GA mean=1.00  opt=1
+111-best            n=111  GA mean=98.93  opt=111
+111-average         n=111  GA mean=49.07  opt=52
+111-worst           n=111  GA mean=1.00  opt=1
+111-original-PTSP   n=111  GA mean=3.00  opt=3
+200-best            n=200  GA mean=160.70  opt=200
+200-average         n=200  GA mean=82.83  opt=94
+200-worst           n=200  GA mean=1.00  opt=1
+200-extended        n=200  GA mean=6.00  opt=6
+400-best            n=400  GA mean=287.93  opt=400
+400-average         n=400  GA mean=149.23  opt=186
+400-worst           n=400  GA mean=1.00  opt=1
+400-extended        n=400  GA mean=12.00  opt=12
+800-best            n=800  GA mean=524.53  opt=800
+800-average         n=800  GA mean=277.17  opt=370
+800-worst           n=800  GA mean=1.00  opt=1
+800-extended        n=800  GA mean=24.00  opt=24
+1000-best           n=1000  GA mean=639.33  opt=1000
+1000-average        n=1000  GA mean=341.33  opt=467
+1000-worst          n=1000  GA mean=1.00  opt=1
+1000-extended       n=1000  GA mean=28.00  opt=28
+tuning tuning-40-nonoverlap     P=20 mutation=0.01 complete
+tuning tuning-40-nonoverlap     P=20 mutation=0.05 complete
+tuning tuning-40-nonoverlap     P=20 mutation=0.10 complete
+tuning tuning-40-nonoverlap     P=30 mutation=0.01 complete
+tuning tuning-40-nonoverlap     P=30 mutation=0.05 complete
+tuning tuning-40-nonoverlap     P=30 mutation=0.10 complete
+tuning tuning-40-nonoverlap     P=60 mutation=0.01 complete
+tuning tuning-40-nonoverlap     P=60 mutation=0.05 complete
+tuning tuning-40-nonoverlap     P=60 mutation=0.10 complete
+tuning tuning-80-nonoverlap     P=20 mutation=0.01 complete
+tuning tuning-80-nonoverlap     P=20 mutation=0.05 complete
+tuning tuning-80-nonoverlap     P=20 mutation=0.10 complete
+tuning tuning-80-nonoverlap     P=30 mutation=0.01 complete
+tuning tuning-80-nonoverlap     P=30 mutation=0.05 complete
+tuning tuning-80-nonoverlap     P=30 mutation=0.10 complete
+tuning tuning-80-nonoverlap     P=60 mutation=0.01 complete
+tuning tuning-80-nonoverlap     P=60 mutation=0.05 complete
+tuning tuning-80-nonoverlap     P=60 mutation=0.10 complete
+Final evaluation summary (real measured values):
+         instance              algorithm  best        mean       sd  time_mean_seconds  feasible_percent
+          25-best                     GA    25   25.000000 0.000000       2.382343e-03             100.0
+          25-best Random-Repaired Search    21   19.533333 0.819307       1.234303e-03             100.0
+          25-best           Exact Greedy    25   25.000000 0.000000       1.596667e-06             100.0
+       25-average                     GA    11   10.800000 0.406838       6.935083e-03             100.0
+       25-average Random-Repaired Search    11   10.533333 0.571346       3.579303e-03             100.0
+       25-average           Exact Greedy    11   11.000000 0.000000       1.470007e-06             100.0
+         25-worst                     GA     1    1.000000 0.000000       1.107733e-04             100.0
+         25-worst Random-Repaired Search     1    1.000000 0.000000       8.956332e-05             100.0
+         25-worst           Exact Greedy     1    1.000000 0.000000       9.566740e-07             100.0
+          60-best                     GA    60   58.300000 0.876907       2.720643e-02             100.0
+          60-best Random-Repaired Search    46   43.533333 1.252125       1.823832e-02             100.0
+          60-best           Exact Greedy    60   60.000000 0.000000       3.446650e-06             100.0
+       60-average                     GA    28   27.033333 0.718395       2.228814e-02             100.0
+       60-average Random-Repaired Search    26   24.700000 0.595963       1.567569e-02             100.0
+       60-average           Exact Greedy    28   28.000000 0.000000       2.883336e-06             100.0
+         60-worst                     GA     1    1.000000 0.000000       2.687000e-04             100.0
+         60-worst Random-Repaired Search     1    1.000000 0.000000       2.144133e-04             100.0
+         60-worst           Exact Greedy     1    1.000000 0.000000       2.033337e-06             100.0
+         111-best                     GA   105   98.933333 2.016028       4.066356e-02             100.0
+         111-best Random-Repaired Search    77   73.900000 1.604949       3.368034e-02             100.0
+         111-best           Exact Greedy   111  111.000000 0.000000       5.826664e-06             100.0
+      111-average                     GA    52   49.066667 1.412587       3.706357e-02             100.0
+      111-average Random-Repaired Search    46   43.900000 0.922889       3.202315e-02             100.0
+      111-average           Exact Greedy    52   52.000000 0.000000       4.533337e-06             100.0
+        111-worst                     GA     1    1.000000 0.000000       4.120233e-04             100.0
+        111-worst Random-Repaired Search     1    1.000000 0.000000       3.516867e-04             100.0
+        111-worst           Exact Greedy     1    1.000000 0.000000       2.983321e-06             100.0
+111-original-PTSP                     GA     3    3.000000 0.000000       4.098833e-04             100.0
+111-original-PTSP Random-Repaired Search     3    3.000000 0.000000       3.418133e-04             100.0
+111-original-PTSP           Exact Greedy     3    3.000000 0.000000       3.603330e-06             100.0
+         200-best                     GA   167  160.700000 2.534588       6.868210e-02             100.0
+         200-best Random-Repaired Search   131  125.766667 2.254242       6.107273e-02             100.0
+         200-best           Exact Greedy   200  200.000000 0.000000       9.653341e-06             100.0
+      200-average                     GA    87   82.833333 1.763291       6.056793e-02             100.0
+      200-average Random-Repaired Search    79   76.333333 1.295439       5.754002e-02             100.0
+      200-average           Exact Greedy    94   94.000000 0.000000       7.810001e-06             100.0
+        200-worst                     GA     1    1.000000 0.000000       7.289033e-04             100.0
+        200-worst Random-Repaired Search     1    1.000000 0.000000       5.940700e-04             100.0
+        200-worst           Exact Greedy     1    1.000000 0.000000       5.260009e-06             100.0
+     200-extended                     GA     6    6.000000 0.000000       6.912267e-04             100.0
+     200-extended Random-Repaired Search     6    6.000000 0.000000       5.872567e-04             100.0
+     200-extended           Exact Greedy     6    6.000000 0.000000       5.563333e-06             100.0
+         400-best                     GA   297  287.933333 3.638239       1.267235e-01             100.0
+         400-best Random-Repaired Search   243  234.833333 3.152266       1.196268e-01             100.0
+         400-best           Exact Greedy   400  400.000000 0.000000       1.785333e-05             100.0
+      400-average                     GA   154  149.233333 2.648140       1.147565e-01             100.0
+      400-average Random-Repaired Search   148  144.866667 1.332183       1.175270e-01             100.0
+      400-average           Exact Greedy   186  186.000000 0.000000       1.575334e-05             100.0
+        400-worst                     GA     1    1.000000 0.000000       1.563050e-03             100.0
+        400-worst Random-Repaired Search     1    1.000000 0.000000       1.293483e-03             100.0
+        400-worst           Exact Greedy     1    1.000000 0.000000       1.093999e-05             100.0
+     400-extended                     GA    12   12.000000 0.000000       1.497767e-03             100.0
+     400-extended Random-Repaired Search    12   12.000000 0.000000       1.214977e-03             100.0
+     400-extended           Exact Greedy    12   12.000000 0.000000       1.150334e-05             100.0
+         800-best                     GA   537  524.533333 6.755500       2.447484e-01             100.0
+         800-best Random-Repaired Search   462  450.600000 5.210070       2.409590e-01             100.0
+         800-best           Exact Greedy   800  800.000000 0.000000       3.715001e-05             100.0
+      800-average                     GA   286  277.166667 4.043584       2.374671e-01             100.0
+      800-average Random-Repaired Search   291  279.666667 2.856732       2.487536e-01             100.0
+      800-average           Exact Greedy   370  370.000000 0.000000       3.358334e-05             100.0
+        800-worst                     GA     1    1.000000 0.000000       5.039757e-03             100.0
+        800-worst Random-Repaired Search     1    1.000000 0.000000       4.166407e-03             100.0
+        800-worst           Exact Greedy     1    1.000000 0.000000       3.587333e-05             100.0
+     800-extended                     GA    24   24.000000 0.000000       4.561323e-03             100.0
+     800-extended Random-Repaired Search    24   24.000000 0.000000       4.459233e-03             100.0
+     800-extended           Exact Greedy    24   24.000000 0.000000       3.674332e-05             100.0
+        1000-best                     GA   655  639.333333 6.221949       4.557317e-01             100.0
+        1000-best Random-Repaired Search   571  555.900000 5.510804       4.503156e-01             100.0
+        1000-best           Exact Greedy  1000 1000.000000 0.000000       6.094666e-05             100.0
+     1000-average                     GA   350  341.333333 3.176784       4.126786e-01             100.0
+     1000-average Random-Repaired Search   353  348.166667 2.436551       4.431565e-01             100.0
+     1000-average           Exact Greedy   467  467.000000 0.000000       4.937666e-05             100.0
+       1000-worst                     GA     1    1.000000 0.000000       6.134607e-03             100.0
+       1000-worst Random-Repaired Search     1    1.000000 0.000000       4.997900e-03             100.0
+       1000-worst           Exact Greedy     1    1.000000 0.000000       6.466666e-05             100.0
+    1000-extended                     GA    28   28.000000 0.000000       5.231540e-03             100.0
+    1000-extended Random-Repaired Search    28   28.000000 0.000000       4.386917e-03             100.0
+    1000-extended           Exact Greedy    28   28.000000 0.000000       4.197335e-05             100.0
+Tuning selection (separate sizes 40, 80): {'selection': 'lowest mean percentage gap across TWO tuning-only non-overlap instances; ties broken by mean execution time', 'population_size': 30, 'mutation_rate': 0.01, 'mean_tuning_gap_percent': 0.0, 'NOTE': 'Not used in the final default-config benchmark. A separately pre-registered follow-up is needed to establish tuning gains.'}
+VERIFIED: {'passed': True, 'final_raw_rows': 2340, 'tuning_raw_rows': 540, 'ga_runs': 780, 'random_baseline_runs': 780, 'exact_baseline_timing_repeats': 780, 'all_schedules_feasible': True, 'final_seed_reproducibility_check': True, 'core_unchanged_from_github': True, 'original_dataset_verified_SHA256': True, 'all_nine_original_phase3_derived_sha256_verified': True}
+Output: C:\Users\LOQ\Desktop\Alg\Project\Phases\Phase4\ALG_Phase4_Project\results

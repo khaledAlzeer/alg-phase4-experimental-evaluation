@@ -1,0 +1,222 @@
+{
+  "source": {
+    "dataset": "Khaled_Activity_Selection_Dataset_111.csv",
+    "archive": "ptask.zip",
+    "member": "Data_10_51_111_66.dat",
+    "url": "https://andreas-ernst.github.io/Mathprog-ORlib/info/readmePTSP.html",
+    "sha256": "25848b86502b11a434eef4c661ff560a3c30e398ecb05f5674b369b753856b63",
+    "row_count": 111,
+    "approved_phase1_extract": "Original 111 tasks, not replaced"
+  },
+  "generation": {
+    "method": "deterministic repeat-and-time-shift (synthetic, not new observed PTSP data)",
+    "description": "Retain the first 111 records as-is. For zero-based row k>=111, copy source row k%111, add floor(k/111)*B to both endpoints, where B=max(source finish)-min(source start)+1. Use ID T{k+1:03d}.",
+    "block_shift": 1439.0,
+    "seed_for_average_profile": 42,
+    "profile_best": "durations arranged consecutively without overlap",
+    "profile_average": "start increments using seeded U(0.45,0.75) times previous duration",
+    "profile_worst": "all intervals start at 0 and overlap",
+    "profiles_warning": "best, average, worst describe overlap density, not worst-case algorithmic running-time complexity",
+    "times": "numeric units from original dataset; do not assume clock units",
+    "provenance_warning": "Size 200/400/800/1000 files are synthetic extensions for scalability testing, not independent PTSP datasets."
+  },
+  "settings": {
+    "seed": 42,
+    "population_size": 30,
+    "maximum_generations": 100,
+    "crossover_rate": 0.8,
+    "mutation_rate": 0.05,
+    "tournament_size": 3,
+    "elite_count": 1,
+    "early_stop": "algorithm stops upon reaching exact reference optimum"
+  },
+  "files": {
+    "Khaled_Phase3_25_best.csv": {
+      "rows": 25,
+      "kind": "synthetic_profile",
+      "profile": "best",
+      "sha256": "fb53519671d296657840c0516ad0964dca3bb6bc97b6d132480dec18c0b63a67",
+      "exact_optimum": 25
+    },
+    "Khaled_Phase3_25_average.csv": {
+      "rows": 25,
+      "kind": "synthetic_profile",
+      "profile": "average",
+      "sha256": "bb17c1f26252bd44faf4d4244b26f53c6570daf9ea1314d990ce47f0b2582db7",
+      "exact_optimum": 11
+    },
+    "Khaled_Phase3_25_worst.csv": {
+      "rows": 25,
+      "kind": "synthetic_profile",
+      "profile": "worst",
+      "sha256": "a59c0dc9ca491b04b3396bb25b39d4e311d57dd14a652abab7748ac7f5aa659b",
+      "exact_optimum": 1
+    },
+    "Khaled_Phase3_60_best.csv": {
+      "rows": 60,
+      "kind": "synthetic_profile",
+      "profile": "best",
+      "sha256": "446a11d1e613ebb218553cca5b5c08b1df6761ebf3f3ba18661fe8b00c5e0994",
+      "exact_optimum": 60
+    },
+    "Khaled_Phase3_60_average.csv": {
+      "rows": 60,
+      "kind": "synthetic_profile",
+      "profile": "average",
+      "sha256": "14b78c3c485f887a0eb2b96500dbb5823a900486983dc4559e5dbf6ba07e4e0c",
+      "exact_optimum": 28
+    },
+    "Khaled_Phase3_60_worst.csv": {
+      "rows": 60,
+      "kind": "synthetic_profile",
+      "profile": "worst",
+      "sha256": "e4d507a3cfe0b5d290027a9476bdee30ab1b2d463272fe29fd350419b2e19f27",
+      "exact_optimum": 1
+    },
+    "Khaled_Phase3_111_best.csv": {
+      "rows": 111,
+      "kind": "synthetic_profile",
+      "profile": "best",
+      "sha256": "fa913f3f00e0d9e28b228df29a830640f309e43798a6851bf115c5640c3b6862",
+      "exact_optimum": 111
+    },
+    "Khaled_Phase3_111_average.csv": {
+      "rows": 111,
+      "kind": "synthetic_profile",
+      "profile": "average",
+      "sha256": "01871c96d28c1657bbb4a75f0859ad5e0d1181a2192814a02be9cc950cc2f9e2",
+      "exact_optimum": 52
+    },
+    "Khaled_Phase3_111_worst.csv": {
+      "rows": 111,
+      "kind": "synthetic_profile",
+      "profile": "worst",
+      "sha256": "a57b4e2020424c4a02a3401abceecf546b07a37ba37a58d6737be5a253718a7f",
+      "exact_optimum": 1
+    },
+    "Khaled_Phase3_extended_200.csv": {
+      "rows": 200,
+      "kind": "synthetic_extension",
+      "sha256": "258bb95d48a6b334a137a10248d9ea7c67673d36188ae3aefb694b0999c8b6fe",
+      "original_first_111_rows_unchanged": true,
+      "exact_optimum": 6
+    },
+    "Khaled_Phase3_200_best.csv": {
+      "rows": 200,
+      "kind": "synthetic_profile",
+      "profile": "best",
+      "sha256": "47fbef280680fd267933fa4f24a6dcf7cdbc58b3d258c374df72b96ec0afb73c",
+      "exact_optimum": 200
+    },
+    "Khaled_Phase3_200_average.csv": {
+      "rows": 200,
+      "kind": "synthetic_profile",
+      "profile": "average",
+      "sha256": "eb1ca0f3c9f70cc9441eaf7a6fe9886da51ca21b448775779088aae4bb23c186",
+      "exact_optimum": 94
+    },
+    "Khaled_Phase3_200_worst.csv": {
+      "rows": 200,
+      "kind": "synthetic_profile",
+      "profile": "worst",
+      "sha256": "b499b5e4f68e1af13256abecb1f7ea9efcef168703ad89ea88ede6a7f0254436",
+      "exact_optimum": 1
+    },
+    "Khaled_Phase3_extended_400.csv": {
+      "rows": 400,
+      "kind": "synthetic_extension",
+      "sha256": "f00d6a17a9222271fc95a863fb74e39ede628a47ff095deb2551db58ad5f181f",
+      "original_first_111_rows_unchanged": true,
+      "exact_optimum": 12
+    },
+    "Khaled_Phase3_400_best.csv": {
+      "rows": 400,
+      "kind": "synthetic_profile",
+      "profile": "best",
+      "sha256": "c96c7f3ce9938b2c57c309b8c587b9e2b9dd91cc54a2051025af4d0e1e37ff00",
+      "exact_optimum": 400
+    },
+    "Khaled_Phase3_400_average.csv": {
+      "rows": 400,
+      "kind": "synthetic_profile",
+      "profile": "average",
+      "sha256": "c107264b6e6b00a03eff3bee077a574381a23685824def251736304eaa76bb3f",
+      "exact_optimum": 186
+    },
+    "Khaled_Phase3_400_worst.csv": {
+      "rows": 400,
+      "kind": "synthetic_profile",
+      "profile": "worst",
+      "sha256": "5ae2f652e6785e0f9878a8b3981f7d3fece7e2202bda1544980553cfe30be77f",
+      "exact_optimum": 1
+    },
+    "Khaled_Phase3_extended_800.csv": {
+      "rows": 800,
+      "kind": "synthetic_extension",
+      "sha256": "7947d0abc86025758649cfd843b89f60b486ff13c8091a9fabcd5ca164fbff93",
+      "original_first_111_rows_unchanged": true,
+      "exact_optimum": 24
+    },
+    "Khaled_Phase3_800_best.csv": {
+      "rows": 800,
+      "kind": "synthetic_profile",
+      "profile": "best",
+      "sha256": "55690405f0fd92d721465213b86e90910cd64c9b38d3b3dc99916e1166f9ce8c",
+      "exact_optimum": 800
+    },
+    "Khaled_Phase3_800_average.csv": {
+      "rows": 800,
+      "kind": "synthetic_profile",
+      "profile": "average",
+      "sha256": "2fc426a57a07c54d619e3da56e8839361e599a196066f3260d1bd6673291743a",
+      "exact_optimum": 370
+    },
+    "Khaled_Phase3_800_worst.csv": {
+      "rows": 800,
+      "kind": "synthetic_profile",
+      "profile": "worst",
+      "sha256": "fc520691a85cf4bf35894083d78f9de965f50fdb63bb080854e2f2867877baff",
+      "exact_optimum": 1
+    },
+    "Khaled_Phase3_extended_1000.csv": {
+      "rows": 1000,
+      "kind": "synthetic_extension",
+      "sha256": "6b1e625f5ac5b30a56e9c4dc96f283643963fcf11cb0966b8ed6daed7b67b220",
+      "original_first_111_rows_unchanged": true,
+      "exact_optimum": 28
+    },
+    "Khaled_Phase3_1000_best.csv": {
+      "rows": 1000,
+      "kind": "synthetic_profile",
+      "profile": "best",
+      "sha256": "72f2f58c85d6a41a28ed9f14b6e62d98445cfc9a3ba711d6a0a4a7005bf4456d",
+      "exact_optimum": 1000
+    },
+    "Khaled_Phase3_1000_average.csv": {
+      "rows": 1000,
+      "kind": "synthetic_profile",
+      "profile": "average",
+      "sha256": "51dca840371beb868c9a6eaeed98f5c85e62e0efcfe5533bc140a81828883267",
+      "exact_optimum": 467
+    },
+    "Khaled_Phase3_1000_worst.csv": {
+      "rows": 1000,
+      "kind": "synthetic_profile",
+      "profile": "worst",
+      "sha256": "9055055f6dd238e13e95d2fcf1ca53d79b3f0c35cb4e019e0dc449c29a1e050d",
+      "exact_optimum": 1
+    },
+    "Khaled_Activity_Selection_Dataset_111.csv": {
+      "rows": 111,
+      "kind": "original_source",
+      "sha256": "25848b86502b11a434eef4c661ff560a3c30e398ecb05f5674b369b753856b63",
+      "exact_optimum": 3
+    },
+    "manual_6_jobs.csv": {
+      "rows": 6,
+      "kind": "hand_checked",
+      "sha256": "1991d4344aaff40afc79c7bf45422b78f1b420e8bfb6c3c150930cfe2df045f2",
+      "exact_optimum": 4
+    }
+  }
+}

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import json
+import re
 import numpy as np
 import pandas as pd
 import altair as alt
@@ -91,9 +92,19 @@ if not expected_raw.issubset(raw.columns) or not expected_summary.issubset(summa
     st.error("CSV schemas do not match the Phase 4 experiment scripts. Restore the generated CSV files.")
     st.stop()
 
-order = ["25-best", "25-average", "25-worst", "60-best", "60-average", "60-worst",
-         "111-best", "111-average", "111-worst", "111-original-PTSP"]
-instances = [v for v in order if v in raw.instance.unique()] + [v for v in raw.instance.unique() if v not in order]
+def instance_sort_key(name: str):
+    match = re.match(r"^(\d+)-(.*)$", str(name))
+    if not match:
+        return (99999, 9, str(name))
+    return (int(match.group(1)),
+            {'best':0,'average':1,'worst':2,'extended':3,'original-PTSP':4}.get(match.group(2),8),
+            str(name))
+
+instances = sorted(raw.instance.unique().tolist(), key=instance_sort_key)
+expected_instances = 26
+expected_rows = expected_instances * 3 * 30
+expected_per_method = expected_instances * 30
+observed_instances = len(instances)
 algorithms = [v for v in ["GA", "Random-Repaired Search", "Exact Greedy"] if v in raw.algorithm.unique()]
 
 st.sidebar.header("Explore measured results")
@@ -105,20 +116,24 @@ st.sidebar.markdown("**Back-to-back tasks:** allowed (`start ≥ previous finish
 st.sidebar.divider()
 st.sidebar.markdown("**Run audit**")
 counts = raw.groupby(["instance", "algorithm"]).size()
-completed = bool(counts.min() == 30 and counts.max() == 30) if len(counts) else False
+completed = bool(len(raw) == expected_rows and observed_instances == expected_instances
+                 and len(counts) == expected_instances * 3
+                 and counts.eq(30).all()) if len(counts) else False
 st.sidebar.write(f"Independent seeds per instance/method: **{'30' if completed else 'not consistently 30'}**")
 st.sidebar.write(f"Raw evaluation records: **{len(raw):,}**")
 st.sidebar.write(f"Tuning records: **{len(tuning_runs):,}**")
 if not completed:
-    st.sidebar.warning("This may be a quick test; don't treat it as the complete final evaluation.")
+    st.sidebar.warning("Legacy/partial results detected. A complete expanded run requires 26 cases and 2,340 observations.")
 st.sidebar.caption("Re-run the experiments on the student's computer to measure that computer's timing.")
 
 st.title("Phase 4 | Experimental Evaluation")
 st.caption("Activity Selection · Genetic Algorithm vs Exact Greedy vs Random-Repaired Search · Real measured data")
 if not completed:
-    st.warning("The loaded data do not contain exactly 30 runs per instance and algorithm. Check whether quick-test files were used.")
+    st.warning(f"Historical or incomplete evaluation: {observed_instances}/26 cases, {len(raw):,}/2,340 final rows. "
+               "Metrics and figures below describe the *saved* dataset, not completed expanded experiments. "
+               "Run the updated experiments and plots on Windows before the revised submission.")
 else:
-    st.success("Complete 30-run evaluation detected in the saved CSV files.", icon="✅")
+    st.success("Verified expanded 26-case / 2,340-row evaluation loaded from saved CSV files.", icon="✅")
 
 filtered_summary = summary.loc[summary.instance == selected_instance].copy()
 filtered_raw = raw.loc[raw.instance == selected_instance].copy()
@@ -149,16 +164,20 @@ with p1:
                "Exact Greedy gives the proven optimum for this unweighted, one-resource interval scheduling model.")
 
     st.subheader("All instances: GA mean versus exact optimum")
+    available_sizes = sorted({int(str(x).split('-')[0]) for x in instances if str(x).split('-')[0].isdigit()})
+    chosen_sizes = st.multiselect("Filter chart by task count", available_sizes, default=available_sizes)
+    chart_instances = [x for x in instances if str(x).split('-')[0].isdigit()
+                       and int(str(x).split('-')[0]) in chosen_sizes]
     sub = summary[summary.algorithm.isin(["GA", "Exact Greedy"])].pivot_table(
         index="instance", columns="algorithm", values="mean", aggfunc="first")
-    sub = sub.reindex([x for x in instances if x in sub.index])
+    sub = sub.reindex([x for x in chart_instances if x in sub.index])
     # Explicit side-by-side bars: stacking fitness values would be scientifically misleading.
     sub_long = sub.reset_index().melt(
         id_vars="instance", value_vars=["GA", "Exact Greedy"],
         var_name="Algorithm", value_name="Mean selected tasks"
     )
     comparison = alt.Chart(sub_long).mark_bar().encode(
-        x=alt.X("instance:N", sort=instances,
+        x=alt.X("instance:N", sort=chart_instances,
                 axis=alt.Axis(labelAngle=-35), title="Benchmark instance"),
         xOffset=alt.XOffset("Algorithm:N", sort=["GA", "Exact Greedy"]),
         y=alt.Y("Mean selected tasks:Q", title="Mean selected tasks (maximize)",
@@ -167,7 +186,7 @@ with p1:
         tooltip=[alt.Tooltip("instance:N", title="Instance"),
                  alt.Tooltip("Algorithm:N"),
                  alt.Tooltip("Mean selected tasks:Q", format=".3f")],
-    ).properties(height=320)
+    ).properties(height=390)
     st.altair_chart(comparison, use_container_width=True)
     st.caption("Bars are side by side (not stacked). GA mean and Exact Greedy optimum are independent values.")
     if ga.size:
@@ -183,17 +202,17 @@ with p2:
          "X: generation (early-stopped runs padded flat). Y: best-so-far task count, maximize. "
          "Lines: means over 30 seeds for 60-average, 111-average, 111-best; shaded regions: 2.5th–97.5th percentiles."),
         ("fig02_objective_comparison.png", "Fig. 2 — Objective-value comparison",
-         "X: 10 benchmark instances. Y: mean selected tasks over 30 runs (higher is better). "
+         "X: the benchmark instances shown in the expanded CSV. Y: mean selected tasks over 30 runs (higher is better). "
          "Compare GA, Random-Repaired Search, and Exact Greedy."),
         ("fig03_execution_time.png", "Fig. 3 — Execution-time comparison",
-         "X: 10 benchmark instances. Y: mean measured wall time in milliseconds on a log scale (lower is better). "
+         "X: the benchmark instances shown in the expanded CSV. Y: mean measured wall time in milliseconds on a log scale (lower is better). "
          "Times reflect the machine used for the recorded run, and very short times are noisy."),
         ("fig04_fitness_boxplot.png", "Fig. 4 — Run-to-run fitness distribution",
-         "X: six selected benchmark instances. Y: percent of exact optimum (100%=optimal). "
+         "X: six representative overlap instances including expanded sizes. Y: percent of exact optimum (100%=optimal). "
          "Each box summarizes 30 independent seeds, separately for GA and Random-Repaired Search."),
         ("fig05_best_schedule.png", "Fig. 5 — Best feasible schedule",
          "X: numeric benchmark time units (NOT wall-clock seconds). Y: selected task IDs. "
-         "Bars show start, finish, and duration for a best GA run on the 25-average instance."),
+         "Bars show start, finish, and duration for a best GA run on the 1000-extended synthetic instance."),
         ("fig06_parameter_heatmap.png", "Fig. 6 — Parameter sensitivity heatmap",
          "X: per-bit mutation rate. Y: population size. Cell and color: mean relative gap (%) on the separate "
          "80-task tuning instance, lower is better."),
@@ -201,7 +220,7 @@ with p2:
          "X: mutation rate. Y: mean relative gap (%) on the separate 80-task tuning instance; "
          "each line is a different population size, lower is better."),
         ("fig08_gap_by_size.png", "Fig. 8 — Gap by benchmark size",
-         "X: number of input tasks (25, 60, 111). Y: mean GA relative gap to exact optimum (%), lower is better. "
+         "X: number of input tasks (25, 60, 111, 200, 400, 800, 1000). Y: mean GA relative gap to exact optimum (%), lower is better. "
          "Lines separate best, average, and worst overlap profiles (not runtime complexity classes)."),
     ]
     for filename, title, description in figure_descriptions:
@@ -231,7 +250,7 @@ with p3:
         if len(s):
             st.subheader("GA versus Random-Repaired: paired statistical results")
             cols = [x for x in ["test", "n_paired", "wins_GA", "ties", "wins_random", "mean_GA_minus_random",
-                                 "p_one_sided", "p_bonferroni_10_instances", "rank_biserial", "status"] if x in s]
+                                 "p_one_sided", "bonferroni_num_comparisons", "p_bonferroni_adjusted", "rank_biserial", "status"] if x in s]
             st.dataframe(s[cols], hide_index=True, use_container_width=True)
             st.caption("The statistical test is for paired GA vs random baseline. Comparing a stochastic method "
                        "to the deterministic proven optimum does not require a paired stochastic test.")
@@ -239,7 +258,7 @@ with p3:
 with p4:
     st.subheader("Separate tuning instances — not the final test cases")
     st.caption("Parameter study uses the separate 40- and 80-task non-overlap instances. "
-               "Default settings are still used for the published final 10-instance evaluation.")
+               "Default settings remain in the 26-instance expanded final evaluation; tuning results are reported separately.")
     if "tuning_instance" in tuning.columns:
         tune_inst = st.selectbox("Tuning instance", sorted(tuning.tuning_instance.unique()))
         t = tuning[tuning.tuning_instance == tune_inst]
@@ -262,11 +281,12 @@ with p4:
 with p5:
     st.subheader("Verification of real experiment files")
     check = {
-        "900 full-evaluation rows": len(raw) == 900,
+        "26 final benchmark instances": observed_instances == 26,
+        "2,340 full-evaluation records": len(raw) == 2340,
         "30 runs per instance and algorithm": completed,
-        "GA 300 runs": len(raw[raw.algorithm == "GA"]) == 300,
-        "Random baseline 300 runs": len(raw[raw.algorithm == "Random-Repaired Search"]) == 300,
-        "Exact Greedy timing 300 runs": len(raw[raw.algorithm == "Exact Greedy"]) == 300,
+        "GA 780 runs": len(raw[raw.algorithm == "GA"]) == 780,
+        "Random baseline 780 runs": len(raw[raw.algorithm == "Random-Repaired Search"]) == 780,
+        "Exact Greedy timing 780 runs": len(raw[raw.algorithm == "Exact Greedy"]) == 780,
         "540 tuning runs": len(tuning_runs) == 540,
         "Every recorded schedule feasible": raw.feasible.astype(str).str.lower().eq("true").all(),
         "Fitness never exceeds exact optimum": (raw.fitness <= raw.exact_optimum).all(),
@@ -279,7 +299,7 @@ with p5:
     st.subheader("Execution environment")
     if (RESULTS / "phase4_windows_hardware.txt").exists():
         st.markdown("**Windows hardware record supplied by the student's device**")
-        st.code((RESULTS / "phase4_windows_hardware.txt").read_text(encoding="utf-8", errors="replace"))
+        st.code((RESULTS / "phase4_windows_hardware.txt").read_bytes().decode("utf-16" if (RESULTS / "phase4_windows_hardware.txt").read_bytes().startswith((b'\xff\xfe', b'\xfe\xff')) else "utf-8-sig", errors="replace"))
     else:
         st.info("No student Windows hardware record found. To measure on Windows, save results/phase4_windows_hardware.txt.")
     if environment:

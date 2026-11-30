@@ -1,43 +1,35 @@
-# Algorithms Project — Phase 4: Experimental Evaluation
+# Algorithms Project | Phase 4 — Expanded Experimental Evaluation
 
-**Task Scheduling using a Genetic Algorithm with Greedy Feasibility Repair**  
-**Phase 4 live dashboard:** [Launch Live Demo](https://alg-phase4-evaluation.streamlit.app/)  
-**Phase 3 app (different project):** https://alg-task-scheduling-ga.streamlit.app/  
-**Original Phase 3 source:** https://github.com/khaledAlzeer/task-scheduling-ga-greedy (branch `main`, reference commit `265f7a3`)
+**Task Scheduling with a Genetic Algorithm and Greedy Feasibility Repair**  
+Al-Zaytoonah University of Jordan | Algorithms course | Dr. Katrina  
+Team: Khaled Alzeer, Heba Alshawish, Mohammad Jaber
 
-**Team:** Khaled Alzeer (202310298), Heba Alshawish (202310102), Mohammad Jaber (202312665)  
-**Course:** Algorithms, Dr. Katrina — Al-Zaytoonah University of Jordan
+**Phase 4 Streamlit:** https://alg-phase4-evaluation.streamlit.app/  
+**Phase 4 GitHub:** https://github.com/khaledAlzeer/alg-phase4-experimental-evaluation  
+**Phase 3 source and synthetic scaling dataset:** https://github.com/khaledAlzeer/task-scheduling-ga-greedy (scaling commit `5c1b2d8`)  
+**Phase 3 app (separate):** https://alg-task-scheduling-ga.streamlit.app/
 
-## Important: this is a SEPARATE Phase 4 folder
+## Expanded design, and the distinction between planned versus measured
 
-This project is a **standalone Phase 4 copy**; do not overwrite Phase 3. The original `alg.py`, `data_io.py`, and `test_alg.py` were copied unchanged from the team's GitHub source. Their Git blob SHAs were verified. This package extends the existing code with experiments; it does not alter the published Streamlit website, `app.py`, or the GitHub repository.
+The expanded experiment protocol comprises **26 fixed benchmark cases**: three overlap profiles at each size **25, 60, 111, 200, 400, 800 and 1000**, **four extended datasets** (200/400/800/1000) and the original 111-task PTSP interval extract. There are 30 seeds per case and three methods, yielding **2,340 measured final records from the completed Windows run** (780 records per method). A separate parameter study on two *tuning-only* 40-/80-task cases remains **540 runs** (3 populations × 3 mutations × 30 seeds × 2 cases).
 
-### Verified source checksums
+**Current verified data status (30 November 2026):** The expanded experiments have been completed on the student's Windows machine: **26 cases, 2,340 final measurements, and 540 tuning runs**. All 20 unit tests passed without skips, and all 19 independent audit checks passed. Eight figures and all three PDF guides/reports have been regenerated from the new results. The previous 10-case / 900-record evaluation remains preserved in `../ALG_Phase4_Backup_Before_Scaling` and Git branch `backup/phase4-original-before-scaling`.
 
-| File | Git blob SHA-1 / SHA-256 |
-|---|---|
-| `alg.py` (original GitHub module) | Git blob `c8faa873d831f51a8a6345135dd087f1054f9ec5` |
-| `data_io.py` (original GitHub module) | Git blob `f1a8b4b1e0608c32b9edc8ee22b956e9943fae18` |
-| `test_alg.py` (original GitHub tests) | Git blob `0acc889701b7663e5970677e8da1430893c5b72e` |
-| `data/Khaled_Activity_Selection_Dataset_111.csv` | SHA-256 `25848b86502b11a434eef4c661ff560a3c30e398ecb05f5674b369b753856b63` |
+## Data and research integrity
 
-The source academic benchmark is the synthetic Mathprog-ORlib PTSP, `ptask.zip`, member `Data_10_51_111_66.dat`. We use ONLY the original `Jobs = 111` interval pairs. The nine derived profiles are deterministic transformations and are NOT published PTSP benchmark instances or formal algorithmic best/average/worst runtime cases. See `data/PHASE4_DATA_MANIFEST.json`.
+The ONLY original source is the **111-job interval extract** from Mathprog-ORlib PTSP `ptask.zip`, member `Data_10_51_111_66.dat`. The 200/400/800/1000 cases are **synthetic deterministic extensions of those intervals**, not additional independent PTSP benchmarks or actual field observations. Overlap scenarios named *best*, *average* and *worst* mean low/moderate/high task overlap, **not** theoretical algorithmic best/average/worst runtime complexity. `data/PHASE3_SCALING_MANIFEST.json` stores Phase 3 source SHA-256, all 16 new file fingerprints, row counts and exact greedy optima; `data/PHASE4_DATA_MANIFEST.json` inventories the Phase 4 test cases. Original source SHA-256: `25848b86502b11a434eef4c661ff560a3c30e398ecb05f5674b369b753856b63`.
 
-## Real measurements — no invented statistics
+**Mathematical model:** Maximize the number of feasible unweighted, pairwise non-overlapping intervals on one resource. A task may start exactly when the preceding selected task finishes. The *earliest-finish exact Greedy* is mathematically optimal for this simplified Activity Selection problem. We do not claim the GA beats this exact reference or solves the original complete PTSP staffing problem.
 
-A complete run of `phase4_experiments.py` was actually executed on **2026-11-25**. The result files come from real Python executions, not illustrative values:
+Methods: (1) the **unchanged Phase 3 binary GA** using tournament selection, crossover, per-bit mutation, elitism and Greedy feasibility repair; (2) **exact earliest-finish Greedy**, with 30 timing repetitions per instance, NOT independent randomized solutions; and (3) **Random-Repaired Search**, with candidate evaluation counts paired to GA per instance and seed index. Equal evaluation counts do NOT imply equal elapsed-time budgets.
 
-- **300** stochastic GA runs: 10 final benchmark instances × 30 seeds (1001 through 1030).
-- **300** Random-Repaired Search runs using matched per-seed candidate evaluation budgets.
-- **300** repeated executions of exact Greedy for timing (deterministic algorithm; objective identical each time).
-- **540** GA parameter-sensitivity runs on **two tuning-only instances** (40 and 80 tasks), 3 population values × 3 mutation values × 30 seeds (5001–5030).
-- All **900** final schedules were **feasible**. All 12 original Phase 3 tests and 7 new Phase 4 tests passed.
+Default GA: population 30, up to 100 generations, crossover 0.80, per-bit mutation 0.05, initialization probability 0.5, tournament 3, elite 1. Final seeds 1001–1030; tuning seeds 5001–5030. Tuning-only settings: population {20,30,60} × mutation {0.01,0.05,0.10}. Tuned settings are NOT retrospectively applied to the default final results.
 
-**Measured platform (verified from the uploaded Windows archive):** Windows 11 Pro, Intel Core i7-13620H, installed RAM 15.73 GB, Python 3.13.6 with VS Code / Git Bash. These are measured student-machine results, not the original Linux pre-release numbers. CPU/RAM appear in `results/phase4_windows_hardware.txt` (Windows PowerShell UTF-16). Original run timestamps, seeds and library versions are preserved in `results/phase4_environment.json` and `results/phase4_windows_packages.txt`. The report is generated from these Windows CSV measurements. One genuine 19-test screenshot is included; additional experiment and figure screenshots and team contribution statements remain to be confirmed before formal submission.
+Reported statistics: best, mean, sample SD, worst, t-based 95% CI, mean measured wall time, feasible rate, gap relative to exact optimum, paired one-sided GA-versus-random Wilcoxon signed-rank tests, rank-biserial effect size and **Bonferroni adjustment across 26 comparisons** (with all-zero comparisons reported as not testable).
 
-## 1. Windows VS Code / Git Bash setup
+## Windows setup / reproducibility
 
-Copy/extract this **whole folder** to your separate `Phase4/` directory. From inside `ALG_Phase4_Project`:
+From the local `ALG_Phase4_Project` directory in VS Code / Git Bash:
 
 ```bash
 python -m venv .venv
@@ -46,146 +38,64 @@ python -m pip install -r requirements.txt
 python -m unittest -v test_alg test_phase4
 ```
 
-The full experiments take more time than Phase 3 because they genuinely repeat runs 30 times. First, for a quick smoke check (stores files as `quick_*` and does **not** overwrite the full measurements):
+If an existing `.venv` is activated and dependencies installed, keep using it. To check the expanded dataset inventory without replacing measured results:
 
 ```bash
-python phase4_experiments.py --quick
+python - <<'PY_CHECK'
+from phase4_experiments import prepare_datasets
+cases, _ = prepare_datasets()
+print('Verified Phase 4 cases:', len(cases))
+assert len(cases) == 26
+PY_CHECK
 ```
 
-## 2. Reproduce all actual 30-seed measurements
+**Full measured experiment on the student's own Windows computer** (this replaces the old saved Phase 4 final run CSVs; the backup above retains the historical measurements):
 
 ```bash
-python phase4_experiments.py
-python phase4_plots.py
-python phase4_report.py
+python -u phase4_experiments.py 2>&1 | tee results/phase4_windows_scaled_full_run_log.txt
+python -m unittest -v test_alg test_phase4 2>&1 | tee results/phase4_windows_scaled_tests_log.txt
 python phase4_audit.py
+python -u phase4_plots.py 2>&1 | tee results/phase4_windows_scaled_plots_log.txt
+python phase4_report.py
 python phase4_file_guide.py
-python phase4_package.py
+python phase4_dashboard_guide.py
 ```
 
-Then verify:
+**Completed Windows evidence:** The full experiment was executed and verified, and its new execution log is `results/phase4_scaling_full_windows_log.txt`. The new plot-generation log is `results/phase4_scaling_plots_windows_log.txt`; the preliminary quick-test log is `results/phase4_scaling_quick_windows_log.txt`. The older `results/phase4_windows_full_run_log.txt` is retained as historical evidence. The expanded results, statistics, figures, and PDFs come from actual saved measurements, not illustrative or fabricated numbers.
 
-```bash
-python -m unittest -v test_alg test_phase4
-```
+Optional short test: `python phase4_experiments.py --quick` produces **quick_** files (3 seeds per instance) without overwriting full measured CSVs, but these are **not** publication/submission findings. The read-only Streamlit dashboard itself never executes experiments.
 
-**Note:** `python phase4_experiments.py` overwrites the **full** `results/phase4_*.csv` data with **new actual measurements on your machine**. This is intentional and scientifically correct. Before rerunning, save a copy of the original recorded results if you want to preserve both environments. `python phase4_plots.py` and `python phase4_report.py` regenerate the figures and PDF **from those current CSVs**, with no hardcoded outcome numbers.
+## Main outputs
 
-You may capture screenshots in VS Code of the real test output and full run output, as well as the generated `figures/` files. Add your genuine screenshots to `screenshots/` and use the README checklist for submission.
-
-## 3. Methods and reproducibility
-
-### Objective and constraints
-
-Maximize the number of unweighted jobs on **one resource**, where intervals `[start, finish)` are non-overlapping. `start_time < finish_time`; consecutive jobs sharing an endpoint are allowed. All candidate solutions are checked for compatibility. Direction: **higher fitness** is better; **smaller relative gap** is better.
-
-For an exact nonzero optimum `f*` (from earliest-finish Greedy):
-
-`relative_gap_percent = 100 * (f* - f_algorithm) / f*`
-
-### Three compared methods
-
-| Method | Description | Random? |
-|---|---|---|
-| **GA + Greedy Repair** | Phase 3 original binary GA (tournament, one-point crossover, mutation, elitism, feasibility repair) | Yes |
-| **Exact earliest-finish Greedy** | Classical provably optimal rule for this single-resource, unweighted interval selection problem | No |
-| **Random-Repaired Search** | Repeated independent random bitmasks, SAME Greedy feasibility repair, retain best; budget matched to GA candidate evaluations for that instance/seed | Yes |
-
-The deterministic Greedy baseline is **not** beaten in quality for this simple problem. GA is compared to it to measure optimality gap and efficiency; no novel optimization algorithm is claimed. The random baseline is included for a meaningful stochastic comparison with paired seed-index trials. Note that equal *candidate evaluation counts* are not equal *wall-time budgets*.
-
-### Default GA parameters
-
-Population 30; generations up to 100; crossover 0.80; per-bit mutation 0.05; initialization probability 0.50; tournament 3; elite 1. Stop when exact optimum reached or 100 generations.
-
-### Parameter tuning (separate from final testing)
-
-**Tuning-only** datasets use 40 and 80 non-overlapping tasks (different sizes from final 25/60/111). Parameters: population `{20, 30, 60}` and mutation `{0.01, 0.05, 0.10}`. Other parameters remain at defaults. 30 seeds per configuration/instance. The descriptive setting selected from tuning is **not retroactively applied** to final benchmark results, preventing post-hoc reporting. More sophisticated tuning would require additional holdout studies.
-
-## 4. Results and figures
-
-Results saved as actual run-level data:
-
-| Path | Meaning |
+| Artifact | Purpose |
 |---|---|
-| `results/phase4_run_level.csv` | All 900 final observations with seed, method, fitness, exact optimum, gap, time, evaluation count, feasibility and selected IDs |
-| `results/phase4_tuning_runs.csv` | All 540 tuning observations |
-| `results/phase4_paired_runs.csv` | GA vs Random-Repaired Search paired seed-index fitness/evaluations |
-| `results/phase4_convergence_history.csv` | Full best-so-far history per GA run |
-| `results/phase4_tuning_histories.csv` | Per-generation histories for every tuning run |
-| `results/phase4_summary.csv` | Best, mean, sample standard deviation, worst, 95% t confidence interval, relative gap, mean time and feasible rate |
-| `results/phase4_statistics.csv` | Paired Wilcoxon one-sided tests (when possible), rank-biserial effect size, Bonferroni correction |
-| `results/phase4_tuning_summary.csv` | Tuning means, confidence intervals, gaps and times |
-| `results/phase4_environment.json` | Actual measured environment and experimental protocol |
-| `results/phase4_verification.json` | Assertion-based consistency checks |
-| `results/phase4_independent_audit.json` | Separately recomputed CSV aggregates/source fingerprints, output from phase4_audit.py |
-| `results/quick_smoke_check_3_seeds.zip` | Archived preliminary 3-seed quick test (not final report findings) |
-| `results/phase4_best_solutions.json` | Actual best GA solutions used for Gantt schedule |
-| `results/phase4_windows_full_run_log.txt` | Actual captured Windows Python execution output |
+| `results/phase4_run_level.csv` | 2,340 individual final measurements after the fresh full run |
+| `results/phase4_paired_runs.csv` | 780 matched-seed-index GA versus Random-Repaired records |
+| `results/phase4_summary.csv` | 78 case × method rows, computed from raw measurements |
+| `results/phase4_statistics.csv` | 26 paired tests, adjusted p-values under `p_bonferroni_adjusted` |
+| `results/phase4_tuning_runs.csv` | 540 separate tuning observations |
+| `results/phase4_convergence_history.csv` | GA generation histories |
+| `results/phase4_independent_audit.json` | Independently recomputed totals, quality checks, raw-summary agreement |
+| `figures/fig01_*.png` ... `fig08_*.png` | Eight new figures, including expanded sizes and runtime scaling |
+| `Phase4_Experimental_Evaluation_Report.pdf` | Scientific report rebuilt from new Windows CSVs and figures |
+| `Phase4_Project_File_Guide.pdf` | Updated instructor inventory and figure guide |
+| `Phase4_Dashboard_Complete_Guide.pdf` | Rebuilt read-only dashboard guide, from actual updated results |
 
-Figures in `figures/`:
+**Regenerate the PDF files only after the expanded full run, unit tests, audit and new plot generation.** Old PDF screenshots are historical evidence only, not images of a new evaluation.
 
-1. `fig01_convergence.png`: mean GA convergence over seeds
-2. `fig02_objective_comparison.png`: objective value comparison
-3. `fig03_execution_time.png`: measured time comparison
-4. `fig04_fitness_boxplot.png`: boxplot across repeated runs
-5. `fig05_best_schedule.png`: non-overlapping schedule visualization
-6. `fig06_parameter_heatmap.png`: tuning heatmap
-7. `fig07_mutation_sensitivity.png`: mutation sensitivity curves
-8. `fig08_gap_by_size.png`: gap versus size and overlap profile
-
-The PDF `Phase4_Experimental_Evaluation_Report.pdf` is generated from the same CSV/PNG files, **not manually transcribed findings**.
-
-## 5. Statistics (what the script calculates)
-
-- Best, mean, **sample SD**, worst over 30 seeds for each method/instance.
-- Student t-based approximate **95% CI** for mean fitness (30 seeds).
-- Feasible percentage; gap relative to exact Greedy optimum for maximization.
-- Paired GA vs randomized baseline Wilcoxon signed-rank (alternative GA > random), excluding zero differences. If all pairs tie, mark `N/A`, not a fake p-value. Rank-biserial effect size and Bonferroni adjustment for 10 datasets are recorded.
-- For exact Greedy, objective SD is exactly zero because the method is deterministic; 30 repeated times are NOT independent solution samples.
-
-## 6. Final checks before official Phase 4 submission
-
-1. Windows machine run is completed and fully verified; preserve the captured Windows CSVs and logs as evidence. Avoid mixing timings from different machines.
-2. The original real screenshot of 19 passing unit tests is included. Capture **additional real screenshots** of full experiment output and graphs opened in VS Code / Windows, plus the corrected dashboard. Generated figures are NOT screenshots of a desktop application.
-3. Update the **team contribution table** in the PDF with actual division of work; those contributions cannot be invented.
-4. Keep one organized PDF report of Parts 1–6. Submit runnable `.py` files, baseline code, raw CSV, dataset provenance, and figures. This complete ZIP is packaged as a convenient bundle; the assignment PDF does not specifically require a ZIP extension.
-5. Read and understand the full code and results; all team members should be able to explain the methods.
-
-## Sources
-
-- [Mathprog-ORlib PTSP benchmark and download details](https://andreas-ernst.github.io/Mathprog-ORlib/info/readmePTSP.html)
-- [Original Phase 3 GitHub repository, `main` branch](https://github.com/khaledAlzeer/task-scheduling-ga-greedy)
-- `Algorithms_Project_Phase_4.pdf` — Instructor's requirements (used to design this evaluation)
-
-**Research integrity:** These conclusions are limited to the supplied scheduling formulation and synthetic derived datasets. Do not claim the GA is provably better than exact Greedy, or that this evaluation solves the full PTSP staffing problem.
-
-
-## 7. Phase 4 dashboard and instructor file guide
-
-Launch the read-only dashboard (it never changes experiment results):
+## Verify dashboard and deploy without renaming anything
 
 ```bash
 python -m streamlit run phase4_dashboard.py
 ```
 
-`phase4_dashboard.py` uses side-by-side bars (rather than a misleading stacked chart) for GA-versus-exact comparisons. The full file-by-file and figure-by-figure explanation is `Phase4_Project_File_Guide.pdf`. Rebuild it using `python phase4_file_guide.py`. Both PDF generators read the measurements and figure files already saved in this Phase 4 folder.
+Open the current Phase 4 dashboard on localhost and verify its 26 options, scaling filters, charts, 2,340 records, 780 per method, 540 tuning runs and 26-case Bonferroni column. Only after local checks, commit and push to **the same** `main` branch in the existing Phase 4 repository. Streamlit Community Cloud will then redeploy the app at **https://alg-phase4-evaluation.streamlit.app/**; the Phase 3 app and its GitHub repository remain separate and unchanged.
 
-## 8. GitHub and Streamlit Community Cloud deployment
+The historical test screenshot showing 19 passed checks documents the old version only. Capture new genuine Windows screenshots of the updated tests, full run and published dashboard; do not mislabel old screen captures. Team members must verify their actual contributions before submission. Exclude `.venv`, `.git`, secrets and temporary caches from any final ZIP.
 
-This Phase 4 project uses a **separate GitHub repository** from Phase 3. Its proposed repository name is `alg-phase4-experimental-evaluation`.
+## Sources
 
-Once the GitHub repository exists, deploy the Streamlit app using these values:
-
-| Setting | Value |
-|---|---|
-| Repository | `khaledAlzeer/alg-phase4-experimental-evaluation` (after creation) |
-| Branch | `main` |
-| Main file path | `phase4_dashboard.py` |
-| Dependencies | `requirements.txt` |
-
-The app **reads checked-in measured CSV/PNG artifacts**; it does not fabricate statistics, alter the datasets, or execute new GA experiments when visitors browse it. The dashboard does not need local Windows-specific paths to display results.
-
-**After the Streamlit deployment is verified:** replace the *Phase 4 live dashboard* status at the very top with the real URL, then commit and push that README change. Never use the Phase 3 app URL as the Phase 4 demo link.
-
-**Public-repository review:** before pushing, verify there are no secrets or personally sensitive paths in logs, and ensure team members agree to publish their names/IDs if those are included in the report.
-
+- Mathprog-ORlib PTSP source: https://andreas-ernst.github.io/Mathprog-ORlib/info/readmePTSP.html
+- Phase 3 verified source and scaling code: https://github.com/khaledAlzeer/task-scheduling-ga-greedy
+- Phase 4 experimental evaluation repo: https://github.com/khaledAlzeer/alg-phase4-experimental-evaluation
+- Original instructor Phase 4 requirements: `reference/Algorithms_Project_Phase_4_Instructor_Requirements.pdf`

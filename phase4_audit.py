@@ -24,10 +24,10 @@ def audit():
     tuning=pd.read_csv(RES/'phase4_tuning_runs.csv')
     paired=pd.read_csv(RES/'phase4_paired_runs.csv')
     checks={
-        'final_records_exactly_900':len(raw)==900,
+        'final_records_exactly_2340':len(raw)==26*30*3,
         'tuning_records_exactly_540':len(tuning)==540,
-        'paired_records_exactly_300':len(paired)==300,
-        'ten_final_cases':raw.instance.nunique()==10,
+        'paired_records_exactly_780':len(paired)==26*30,
+        'twenty_six_final_cases':raw.instance.nunique()==26,
         'three_baselines':set(raw.algorithm)=={'GA','Exact Greedy','Random-Repaired Search'},
         'every_method_case_30_observations':raw.groupby(['instance','algorithm']).size().eq(30).all(),
         'ga_seeds_1001_through_1030':set(raw.loc[raw.algorithm=='GA','seed'])==set(range(1001,1031)),
@@ -36,6 +36,16 @@ def audit():
         'all_tuning_feasible':tuning.feasible.astype(bool).all(),
         'no_fitness_above_exact_optimum':(raw.fitness<=raw.exact_optimum).all(),
         'no_negative_fitness':(raw.fitness>=0).all(),
+        'sixteen_phase3_scaling_files_verified': all(
+            (lambda name, info: (
+                (ROOT/'data'/name).is_file()
+                and hashlib.sha256((ROOT/'data'/name).read_bytes()).hexdigest() == info['sha256']
+                and len(pd.read_csv(ROOT/'data'/name)) == info['rows']
+            ))(name, json.loads((ROOT/'data/PHASE3_SCALING_MANIFEST.json').read_text(encoding='utf-8'))['files'][name])
+            for n in (200,400,800,1000)
+            for name in ([f'Khaled_Phase3_extended_{n}.csv'] +
+                         [f'Khaled_Phase3_{n}_{p}.csv' for p in ('best','average','worst')])
+        ),
         'original_dataset_fingerprint':hashlib.sha256((ROOT/'data/Khaled_Activity_Selection_Dataset_111.csv').read_bytes()).hexdigest()==EXPECTED_CSV_SHA,
         'original_github_alg_blob_fingerprint':git_blob(ROOT/'alg.py')==EXPECTED_GIT_BLOB,
     }

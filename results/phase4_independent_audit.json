@@ -1,10 +1,10 @@
 {
   "overall_passed": true,
   "checks": {
-    "final_records_exactly_900": true,
+    "final_records_exactly_2340": true,
     "tuning_records_exactly_540": true,
-    "paired_records_exactly_300": true,
-    "ten_final_cases": true,
+    "paired_records_exactly_780": true,
+    "twenty_six_final_cases": true,
     "three_baselines": true,
     "every_method_case_30_observations": true,
     "ga_seeds_1001_through_1030": true,
@@ -13,6 +13,7 @@
     "all_tuning_feasible": true,
     "no_fitness_above_exact_optimum": true,
     "no_negative_fitness": true,
+    "sixteen_phase3_scaling_files_verified": true,
     "original_dataset_fingerprint": true,
     "original_github_alg_blob_fingerprint": true,
     "summary_means_recomputed_from_raw": true,

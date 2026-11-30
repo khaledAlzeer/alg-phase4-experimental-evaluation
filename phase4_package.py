@@ -9,27 +9,36 @@ import hashlib
 import json
 
 ROOT=Path(__file__).resolve().parent
-DEST=ROOT.parent/'ALG_Phase4_Windows_Reviewed_Package.zip'
+DEST=ROOT.parent/'ALG_Phase4_Expanded_26Cases_Final_Submission.zip'
 SKIP={'.venv','venv','.git','__pycache__','.pytest_cache','.DS_Store'}
 
 def is_included(path):
     rel=path.relative_to(ROOT)
+    if rel.as_posix() == 'apply_phase4_scaling_updates.py':
+        return False
+    if rel.parts[0] == 'results' and rel.name.startswith('quick_'):
+        return False
     return path.is_file() and not any(p in SKIP for p in rel.parts) and path.suffix not in {'.pyc','.pyo'}
 
 def main():
     required=['alg.py','data_io.py','phase4_experiments.py','phase4_plots.py','phase4_dashboard.py',
-              'phase4_report.py','phase4_file_guide.py','phase4_audit.py',
-              'Phase4_Experimental_Evaluation_Report.pdf','Phase4_Project_File_Guide.pdf',
+              'phase4_report.py','phase4_file_guide.py','phase4_dashboard_guide.py','phase4_audit.py',
+              'Phase4_Experimental_Evaluation_Report.pdf','Phase4_Project_File_Guide.pdf','Phase4_Dashboard_Complete_Guide.pdf',
               'results/phase4_run_level.csv','results/phase4_tuning_runs.csv',
               'results/phase4_windows_hardware.txt','screenshots/01_unit_tests_windows.png']
     for s in required:
         if not (ROOT/s).exists():raise SystemExit(f'Missing required artifact: {s}')
+    csv_stamp=(ROOT/'results/phase4_run_level.csv').stat().st_mtime_ns
+    for doc_name in ('Phase4_Experimental_Evaluation_Report.pdf',
+                     'Phase4_Project_File_Guide.pdf', 'Phase4_Dashboard_Complete_Guide.pdf'):
+        if (ROOT/doc_name).stat().st_mtime_ns < csv_stamp:
+            raise SystemExit(f'Stale report {doc_name}: rebuild all PDFs after expanded experiments.')
     files=sorted((p for p in ROOT.rglob('*') if is_included(p)),key=lambda p:str(p))
     hashes={p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in files if p.name!='ARCHIVE_MANIFEST.json'}
     env=json.loads((ROOT/'results/phase4_environment.json').read_text())
     ver=json.loads((ROOT/'results/phase4_verification.json').read_text())
     audit=json.loads((ROOT/'results/phase4_independent_audit.json').read_text())
-    if not (ver.get('passed') and audit.get('overall_passed')):
+    if not (ver.get('passed') and audit.get('overall_passed') and ver.get('final_raw_rows') == 2340):
         raise SystemExit('Measured data or independent audit failed verification.')
     manifest={
         'bundle':'ALG Phase 4 — measured Windows experimental evaluation',
